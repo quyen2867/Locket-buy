@@ -5,7 +5,15 @@
       "destination": "https://lichtios-web-production.up.railway.app/api/:path*"
     },
     {
-      "source": "/((?!api/).*)",
+      "source": "/locket_gold.mobileconfig",
+      "destination": "https://lichtios-web-production.up.railway.app/locket_gold.mobileconfig"
+    },
+    {
+      "source": "/ca.crt",
+      "destination": "https://lichtios-web-production.up.railway.app/ca.crt"
+    },
+    {
+      "source": "/((?!api/|locket_gold\\.mobileconfig|ca\\.crt).*)",
       "destination": "/index.html"
     }
   ]

@@ -644,18 +644,37 @@
       setTimeout(() => el.remove(), 3000);
     }
 
+    const UPSTREAM_ORIGIN = 'https://lichtios-web-production.up.railway.app';
+
+    function extractUsername(raw) {
+      const val = (raw || '').trim().replace(/^@+/, '');
+      if (!val) return '';
+      const m = val.match(/locket\.cam\/([^/?#]+)/i);
+      return m ? m[1] : val;
+    }
+
     async function callUpstreamApi(endpoint, options = {}) {
-      try {
-        const res = await fetch(endpoint, {
-          headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
-          ...options
-        });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const ct = res.headers.get('content-type') || '';
-        return ct.includes('application/json') ? await res.json() : await res.text();
-      } catch (err) {
-        return { _proxyUnavailable: true, error: err.message };
+      // Try same-origin Vercel proxy first, then direct CORS (upstream sets access-control-allow-origin: *)
+      const urls = [endpoint, `${UPSTREAM_ORIGIN}${endpoint}`];
+      let lastErr = 'Unknown error';
+      for (const url of urls) {
+        try {
+          const res = await fetch(url, {
+            headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
+            ...options
+          });
+          const ct = res.headers.get('content-type') || '';
+          const payload = ct.includes('application/json') ? await res.json() : await res.text();
+          if (!res.ok) {
+            lastErr = (payload && payload.message) ? payload.message : `HTTP ${res.status}`;
+            continue;
+          }
+          return payload;
+        } catch (err) {
+          lastErr = err.message;
+        }
       }
+      return { _proxyUnavailable: true, error: lastErr };
     }
 
     function navigateTo(page, customTab = 'widget') {
@@ -699,72 +718,116 @@
       }
     }
 
+    function syncUsernameInputs(username) {
+      ['step1-username', 'step2-username', 'step3-username', 'step4-username', 'custom-username'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el && !el.value.trim()) el.value = username;
+      });
+    }
+
     async function checkLocketUser(inputId) {
-      const val = document.getElementById(inputId).value.trim();
-      if (!val) return showToast('Vui lòng nhập username hoặc link Locket.', 'warn');
-      showToast(`Đang kiểm tra tài khoản ${val}...`);
-      const data = await callUpstreamApi(`/api/locket/check?username=${encodeURIComponent(val)}`);
-      if (data._proxyUnavailable) {
-        showToast(`Đã kết nối cục bộ cho ${val} (chờ proxy Vercel khi deploy).`, 'info');
-      } else {
-        showToast(`Đã xác thực tài khoản ${val}!`, 'success');
+      const user = extractUsername(document.getElementById(inputId).value);
+      if (!user) return showToast('Vui lòng nhập username hoặc link Locket.', 'warn');
+      showToast(`Đang kiểm tra tài khoản ${user}...`);
+      const data = await callUpstreamApi(`/api/hub/lookup?username=${encodeURIComponent(user)}`);
+      if (data._proxyUnavailable || !data.valid) {
+        showToast(data.message || `Không tìm thấy tài khoản ${user}`, 'warn');
+        return;
       }
+      syncUsernameInputs(data.username || user);
+      if (data.checkin_streak) {
+        checkedDays = checkedDays.map((_, i) => i < data.checkin_streak);
+        renderCheckin();
+      }
+      showToast(`Đã kết nối @${data.username} (${data.expires_display || data.plan_name})!`, 'success');
     }
 
     async function claimTrial() {
-      const user = document.getElementById('step1-username').value.trim();
-      const invite = document.getElementById('step1-invite').value.trim();
+      const user = extractUsername(document.getElementById('step1-username').value);
+      const invite = extractUsername(document.getElementById('step1-invite').value);
       if (!user) return showToast('Nhập username Locket ở Bước 1 trước nhé.', 'warn');
       const out = document.getElementById('step1-result');
       out.textContent = 'Đang gửi yêu cầu kích hoạt 5 ngày Gold...';
-      const data = await callUpstreamApi('/api/trial/claim', {
+      const data = await callUpstreamApi('/api/hub/claim', {
         method: 'POST',
-        body: JSON.stringify({ username: user, inviteCode: invite })
+        body: JSON.stringify({ username: user, referred_by_username: invite })
       });
       if (data._proxyUnavailable) {
-        out.textContent = `Đã ghi nhận yêu cầu cho "${user}" (tự động gọi server gốc khi chạy trên Vercel).`;
-        showToast('Yêu cầu nhận 5 ngày đã sẵn sàng qua Vercel Proxy!', 'info');
+        out.textContent = data.error || 'Không thể kết nối máy chủ.';
+        showToast('Chưa kích hoạt được qua API.', 'warn');
       } else {
-        out.textContent = data.message || `Đã kích hoạt 5 ngày Gold cho ${user}!`;
-        showToast('Kích hoạt 5 ngày Gold thành công!', 'success');
+        out.textContent = data.message || (data.ok ? `Đã kích hoạt 5 ngày Gold cho @${user}!` : 'Đã kiểm tra tài khoản.');
+        showToast(data.message || 'Hoàn tất kiểm tra gói 5 ngày!', data.ok ? 'success' : 'info');
       }
     }
 
     async function createDnsProfile() {
-      const user = document.getElementById('step2-username').value.trim();
+      const raw = document.getElementById('step2-username').value.trim();
+      const user = extractUsername(raw);
       if (!user) return showToast('Vui lòng nhập username Locket ở Bước 2.', 'warn');
-      showToast(`Đang tạo hồ sơ .mobileconfig cho ${user}...`);
-      const targetUrl = `/api/dns/profile?username=${encodeURIComponent(user)}`;
-      const test = await callUpstreamApi(targetUrl);
-      if (test._proxyUnavailable) {
-        showToast('Chức năng tạo .mobileconfig động sẽ kết nối qua Vercel Proxy khi bạn deploy.', 'warn');
-      } else {
-        window.location.href = targetUrl;
+      showToast(`Đang tạo hồ sơ .mobileconfig cho @${user}...`);
+      const data = await callUpstreamApi('/api/dns/generate', {
+        method: 'POST',
+        body: JSON.stringify({ url: raw, username: user })
+      });
+      if (data._proxyUnavailable || !data.ok) {
+        showToast(data.message || data.error || 'Không thể tạo cấu hình DNS lúc này.', 'warn');
+        return;
       }
+      const mcUrl = `${UPSTREAM_ORIGIN}${data.mobileconfig_url}`;
+      const guideBox = document.getElementById('mini-guide-text');
+      guideBox.innerHTML = `
+        <div class="space-y-2">
+          <div class="font-bold text-emerald-700">✓ Đã tạo hồ sơ cho @${data.username} (${data.package})</div>
+          <div class="text-[11px] text-stone-600">Hạn sử dụng: <strong>${data.expires_at}</strong> • Device ID: <code class="font-mono">${data.device_id}</code></div>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <a href="${mcUrl}" class="inline-flex items-center px-4 py-2 rounded-xl gold-grad text-[#1c1411] font-extrabold text-xs shadow">⬇️ Tải tệp .mobileconfig (Safari iOS)</a>
+            <a href="${UPSTREAM_ORIGIN}${data.ca_url || '/ca.crt'}" class="inline-flex items-center px-3 py-2 rounded-xl bg-white border border-stone-300 text-xs font-bold">📜 Tải Root CA</a>
+          </div>
+        </div>
+      `;
+      showToast(`Đã tạo hồ sơ cho @${data.username}! Bấm nút tải màu vàng để cài.`, 'success');
+      window.location.href = mcUrl;
     }
 
     async function checkGoldStatus() {
-      const user = document.getElementById('step3-username').value.trim();
+      const user = extractUsername(document.getElementById('step3-username').value);
       if (!user) return showToast('Nhập username cần kiểm tra.', 'warn');
       const box = document.getElementById('step3-status-box');
       box.textContent = 'Đang tra cứu từ máy chủ...';
-      const data = await callUpstreamApi(`/api/gold/status?username=${encodeURIComponent(user)}`);
-      if (data._proxyUnavailable) {
-        box.textContent = `Chưa kết nối được API gốc trong khung xem trước (khi chạy trên Vercel sẽ tra cứu trực tiếp trạng thái của ${user}).`;
-      } else {
-        box.textContent = JSON.stringify(data);
+      const data = await callUpstreamApi(`/api/hub/lookup?username=${encodeURIComponent(user)}`);
+      if (data._proxyUnavailable || !data.valid) {
+        box.innerHTML = `<span class="text-red-600 font-bold">Không tìm thấy hoặc lỗi kết nối: ${data.message || data.error || 'Thử lại sau'}</span>`;
+        return;
       }
+      syncUsernameInputs(data.username || user);
+      if (data.checkin_streak) {
+        checkedDays = checkedDays.map((_, i) => i < data.checkin_streak);
+        renderCheckin();
+      }
+      box.innerHTML = `
+        <div class="flex items-center gap-3">
+          ${data.avatar ? `<img src="${data.avatar}" alt="${data.username}" class="w-11 h-11 rounded-full object-cover border border-amber-400" />` : ''}
+          <div class="space-y-0.5 text-xs">
+            <div class="font-extrabold text-sm text-[#1c1411]">@${data.username} <span class="px-2 py-0.5 rounded-full ${data.plan_active ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800'} text-[10px] font-bold">${data.status || 'ACTIVE'}</span></div>
+            <div>Gói: <strong>${data.expires_display || data.plan_name}</strong></div>
+            <div>DNS: <strong>${data.dns_installed ? 'Đang hoạt động' : 'Chưa cài đặt'}</strong> (${data.device_count || 0} thiết bị) • Lần cuối: <span class="font-mono">${data.last_seen_at || '--'}</span></div>
+            <div>Điểm danh: <strong>${data.checkin_streak || 0} ngày</strong> • Miễn phí: <strong>${data.activation_count || 0}/${data.max_free_claims || 5} lượt</strong></div>
+          </div>
+        </div>
+      `;
+      showToast(`Đã tải thông tin @${data.username}!`, 'success');
     }
 
     async function runDnsDiagnostic() {
       const t0 = performance.now();
       const box = document.getElementById('dns-diag-result');
-      const data = await callUpstreamApi('/api/dns/diagnose');
+      const data = await callUpstreamApi('/api/hub/lookup?username=quyennf');
       const ms = Math.round(performance.now() - t0);
       if (data._proxyUnavailable) {
-        box.innerHTML = `<div>Trạng thái: <span class="font-bold text-amber-700">Thiết bị hiện tại chưa qua DNS Quyen07 (hoặc đang xem trước)</span></div><div>Độ trễ phản hồi: <span class="font-mono">${ms} ms</span></div>`;
+        box.innerHTML = `<div>Trạng thái: <span class="font-bold text-amber-700">Chưa kết nối được máy chủ chẩn đoán</span></div><div>Độ trễ phản hồi: <span class="font-mono">${ms} ms</span></div>`;
       } else {
-        box.innerHTML = `<div>Trạng thái: <span class="font-bold text-emerald-700">${data.status || 'Đã kết nối DNS'}</span></div><div>Độ trễ phản hồi: <span class="font-mono">${ms} ms</span></div>`;
+        box.innerHTML = `<div>Trạng thái: <span class="font-bold text-emerald-700">Máy chủ DNS hoạt động bình thường (${data.status})</span></div><div>Độ trễ phản hồi: <span class="font-mono">${ms} ms</span></div>`;
       }
     }
 
@@ -779,13 +842,21 @@
     }
 
     async function dailyCheckin() {
-      const user = document.getElementById('step4-username').value.trim();
+      const user = extractUsername(document.getElementById('step4-username').value);
       if (!user) return showToast('Nhập username Locket để điểm danh.', 'warn');
-      const nextIdx = checkedDays.findIndex(v => !v);
-      if (nextIdx !== -1) checkedDays[nextIdx] = true;
-      renderCheckin();
-      await callUpstreamApi('/api/checkin', { method: 'POST', body: JSON.stringify({ username: user }) });
-      showToast(`Đã điểm danh +1 ngày cho ${user}!`, 'success');
+      const data = await callUpstreamApi('/api/hub/checkin', {
+        method: 'POST',
+        body: JSON.stringify({ username: user })
+      });
+      if (data._proxyUnavailable) {
+        showToast('Không kết nối được máy chủ điểm danh.', 'warn');
+        return;
+      }
+      if (data.checkin_streak) {
+        checkedDays = checkedDays.map((_, i) => i < data.checkin_streak);
+        renderCheckin();
+      }
+      showToast(data.message || `Đã điểm danh cho @${user}!`, data.ok ? 'success' : 'info');
     }
 
     function copyInviteLink() {
