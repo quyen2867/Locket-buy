@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quyen07 Gold • Locket Gold DNS v2.74.0 (120s • iOS 17–27)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(160deg, #fffaf0 0%, #fff1f2 45%, #fef8e7 100%);
+      color: #1c1411;
+    }
+    .font-mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+    .gold-grad {
+      background: linear-gradient(135deg, #f5b800 0%, #f59e0b 55%, #ea580c 100%);
+    }
+    .text-grad {
+      background: linear-gradient(90deg, #ea580c 0%, #ec4899 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .dark-card {
+      background: #1A1014;
+      color: #fef3c7;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-amber-300/40">
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-20 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-sm"></div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-[#fffaf3]/85 backdrop-blur-md border-b border-amber-900/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <button type="button" onclick="navigateTo('home')" class="flex items-center gap-2.5 shrink-0 text-left group">
+        <div class="w-10 h-10 rounded-xl bg-[#1A1014] text-amber-400 flex flex-col items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+          <span class="text-[9px] font-black tracking-wider leading-none">QUYEN07</span>
+          <span class="text-xs leading-none mt-0.5">★</span>
+        </div>
+        <div>
+          <div class="font-extrabold text-sm sm:text-base tracking-tight flex items-center gap-1.5">
+            <span>Quyen07</span>
+            <span class="text-amber-600">GOLD</span>
+            <span class="w-2 h-2 rounded-full bg-emerald-500 inline-block" title="Hệ thống sẵn sàng"></span>
+          </div>
+          <div class="text-[11px] text-stone-500 hidden sm:block">v2.74.0 • 120s • iOS 17–27</div>
+        </div>
+      </button>
+
+      <!-- Center Pill Nav -->
+      <nav class="hidden lg:flex items-center gap-1 p-1 rounded-full bg-white border border-stone-200/80 shadow-sm text-xs font-semibold">
+        <button type="button" data-nav="home" onclick="navigateTo('home')" class="nav-pill px-3.5 py-1.5 rounded-full bg-amber-400 text-[#1c1411] transition-all">Trang Chủ</button>
+        <button type="button" data-nav="hub" onclick="scrollToHub()" class="nav-pill px-3.5 py-1.5 rounded-full text-stone-600 hover:bg-amber-50 flex items-center gap-1 transition-all">
+          <span>Gold Hub</span>
+          <span class="px-1.5 py-0.2 rounded-full bg-pink-100 text-pink-600 text-[10px] font-bold">5d</span>
+        </button>
+        <button type="button" data-nav="filter-ai" onclick="navigateTo('filter-ai')" class="nav-pill px-3.5 py-1.5 rounded-full text-stone-600 hover:bg-amber-50 transition-all">Filter AI</button>
+        <button type="button" data-nav="widget" onclick="navigateTo('tuy-chinh', 'widget')" class="nav-pill px-3.5 py-1.5 rounded-full text-stone-600 hover:bg-amber-50 transition-all">Khung Widget</button>
+        <button type="button" data-nav="caption" onclick="navigateTo('tuy-chinh', 'caption')" class="nav-pill px-3.5 py-1.5 rounded-full text-stone-600 hover:bg-amber-50 transition-all">Caption</button>
+        <button type="button" data-nav="photobooth" onclick="navigateTo('tuy-chinh', 'photobooth')" class="nav-pill px-3.5 py-1.5 rounded-full text-stone-600 hover:bg-amber-50 transition-all">Photobooth</button>
+        <button type="button" data-nav="install-guide" onclick="navigateTo('install-guide')" class="nav-pill px-3.5 py-1.5 rounded-full text-stone-600 hover:bg-amber-50 transition-all">Hướng Dẫn</button>
+      </nav>
+
+      <!-- Right Buttons -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" onclick="scrollToPricing()" class="px-3.5 py-2 rounded-full gold-grad text-[#1c1411] font-bold text-xs shadow-sm hover:opacity-95 active:scale-95 transition-all">
+          Mua Gold
+        </button>
+        <button type="button" onclick="refreshAll()" aria-label="Làm mới" class="w-9 h-9 rounded-full bg-white border border-stone-200 hover:bg-stone-50 flex items-center justify-center text-sm shadow-sm transition-all" title="Làm mới dữ liệu">
+          ↻
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Subnav -->
+    <div class="lg:hidden border-t border-stone-200/70 px-4 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar text-xs font-semibold">
+      <button type="button" data-nav="home" onclick="navigateTo('home')" class="nav-pill shrink-0 px-3 py-1.5 rounded-full bg-amber-400 text-[#1c1411]">Trang Chủ</button>
+      <button type="button" data-nav="filter-ai" onclick="navigateTo('filter-ai')" class="nav-pill shrink-0 px-3 py-1.5 rounded-full bg-white text-stone-600 border border-stone-200">Filter AI</button>
+      <button type="button" data-nav="widget" onclick="navigateTo('tuy-chinh', 'widget')" class="nav-pill shrink-0 px-3 py-1.5 rounded-full bg-white text-stone-600 border border-stone-200">Khung Widget</button>
+      <button type="button" data-nav="caption" onclick="navigateTo('tuy-chinh', 'caption')" class="nav-pill shrink-0 px-3 py-1.5 rounded-full bg-white text-stone-600 border border-stone-200">Caption</button>
+      <button type="button" data-nav="photobooth" onclick="navigateTo('tuy-chinh', 'photobooth')" class="nav-pill shrink-0 px-3 py-1.5 rounded-full bg-white text-stone-600 border border-stone-200">Photobooth</button>
+      <button type="button" data-nav="install-guide" onclick="navigateTo('install-guide')" class="nav-pill shrink-0 px-3 py-1.5 rounded-full bg-white text-stone-600 border border-stone-200">Hướng Dẫn</button>
+    </div>
+  </header>
+
+  <main class="flex-1">
+
+    <!-- ==================== PAGE 1: HOME + GOLD HUB ==================== -->
+    <section id="page-home" class="page-view">
+      <!-- Hero -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-14 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-100 border border-amber-300/60 text-amber-900 text-xs font-bold">
+            <span>✦ Quyen07 Gold • v2.74.0 • 120s • iOS 17–27 ✦</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl font-black tracking-tight leading-[1.12]">
+            Locket Gold DNS <span class="text-grad underline decoration-amber-400 decoration-4 underline-offset-4">cài thật dễ</span>
+          </h1>
+
+          <p class="text-sm sm:text-base text-stone-600 leading-relaxed max-w-2xl">
+            Nhận ngay 5 ngày miễn phí, điểm danh cộng ngày mỗi ngày, quay video 120 giây, Filter AI, Photobooth, Khung Widget và Trợ lý AI 24/7 trực tiếp trên app Locket chính chủ.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="button" onclick="scrollToHub()" class="px-5 py-3 rounded-2xl gold-grad text-[#1c1411] font-extrabold text-sm shadow-lg shadow-amber-500/20 hover:opacity-95 active:scale-95 transition-all">
+              Nhận 5 ngày miễn phí →
+            </button>
+            <button type="button" onclick="jumpToStep(2)" class="px-5 py-3 rounded-2xl bg-[#1A1014] text-white font-bold text-sm hover:bg-stone-800 active:scale-95 transition-all">
+              Cài DNS ngay
+            </button>
+            <button type="button" onclick="navigateTo('install-guide')" class="px-4 py-3 rounded-2xl bg-pink-100 text-pink-700 font-bold text-sm hover:bg-pink-200/80 transition-all">
+              Cài lại DNS
+            </button>
+          </div>
+
+          <!-- 4 Metric Pills -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
+            <div class="p-3.5 rounded-2xl bg-white border border-stone-200/80 shadow-sm">
+              <div class="font-extrabold text-base text-amber-600">5 ngày</div>
+              <div class="text-xs text-stone-500 mt-0.5">Dùng thử 0đ</div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-white border border-stone-200/80 shadow-sm">
+              <div class="font-extrabold text-base text-pink-600">120s HD</div>
+              <div class="text-xs text-stone-500 mt-0.5">Quay video dài</div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-white border border-stone-200/80 shadow-sm">
+              <div class="font-extrabold text-base text-emerald-600">+1 ngày</div>
+              <div class="text-xs text-stone-500 mt-0.5">Điểm danh T1–T7</div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-white border border-stone-200/80 shadow-sm">
+              <div class="font-extrabold text-base text-violet-600">AI 24/7</div>
+              <div class="text-xs text-stone-500 mt-0.5">Hỗ trợ đọc ảnh</div>
+            </div>
+          </div>
+
+          <div class="text-xs text-stone-500 font-medium">
+            Ký số PKCS#7 • Không cần mật khẩu Locket hay iCloud • Build 4874
+          </div>
+        </div>
+
+        <!-- Right: Tilted Dark iPhone Mockup -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="w-[270px] rounded-[2.6rem] p-3 bg-[#1A1014] shadow-2xl shadow-amber-900/20 border-4 border-stone-800 transform lg:rotate-2 hover:rotate-0 transition-transform duration-500">
+            <div class="rounded-[2rem] bg-gradient-to-b from-[#25181e] to-[#120b0e] text-white p-4 h-[410px] flex flex-col justify-between">
+              <div class="flex items-center justify-between text-[11px] font-semibold">
+                <span>09:41</span>
+                <span class="px-2 py-0.5 rounded-full bg-red-500/20 text-red-400 border border-red-500/40 flex items-center gap-1">
+                  <span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></span> REC 120s
+                </span>
+              </div>
+
+              <div class="my-auto text-center space-y-3">
+                <div class="w-20 h-20 mx-auto rounded-3xl gold-grad flex items-center justify-center text-4xl shadow-xl shadow-amber-500/25">💛</div>
+                <div class="inline-block px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/40 text-amber-300 text-xs font-bold">
+                  Quyen07 GOLD • HD 120 giây
+                </div>
+                <div class="text-sm font-bold text-stone-100">Quay video dài 02:00 max</div>
+                <p class="text-[11px] text-stone-400">Hỗ trợ Filter AI, Khung Widget &amp; Photobooth trực tiếp trên app chính chủ.</p>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2 text-center text-[10px] font-semibold">
+                <div class="p-2 rounded-xl bg-white/10">🎥 120s HD</div>
+                <div class="p-2 rounded-xl bg-white/10">✨ Filter AI</div>
+                <div class="p-2 rounded-xl bg-white/10">🖼️ Widget</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gold DNS Hub -->
+      <div id="gold-hub" class="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+        <!-- Banner -->
+        <div class="p-4 rounded-2xl bg-amber-100/90 border border-amber-300 text-amber-950 text-xs sm:text-sm font-medium flex items-center gap-2.5">
+          <span class="text-lg shrink-0">📣</span>
+          <span>Đang trong quá trình chỉnh sửa hoàn thiện — ai bị lỗi gì cứ báo mình sửa và muốn thêm gì cũng nhắn mình nha!</span>
+        </div>
+
+        <!-- 4 Step Cards Nav -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <button type="button" onclick="jumpToStep(1)" class="p-4 rounded-2xl bg-white border border-amber-400 shadow-sm text-left hover:shadow-md transition-all">
+            <div class="text-xs font-bold text-amber-600">BƯỚC 1</div>
+            <div class="font-extrabold text-sm mt-0.5">Nhận 5 ngày Gold</div>
+          </button>
+          <button type="button" onclick="jumpToStep(2)" class="p-4 rounded-2xl bg-white border border-stone-200 shadow-sm text-left hover:border-amber-400 transition-all">
+            <div class="text-xs font-bold text-stone-500">BƯỚC 2</div>
+            <div class="font-extrabold text-sm mt-0.5">Cài DNS iPhone</div>
+          </button>
+          <button type="button" onclick="jumpToStep(3)" class="p-4 rounded-2xl bg-white border border-stone-200 shadow-sm text-left hover:border-amber-400 transition-all">
+            <div class="text-xs font-bold text-stone-500">BƯỚC 3</div>
+            <div class="font-extrabold text-sm mt-0.5">Kiểm tra kích hoạt</div>
+          </button>
+          <button type="button" onclick="jumpToStep(4)" class="p-4 rounded-2xl bg-white border border-stone-200 shadow-sm text-left hover:border-amber-400 transition-all">
+            <div class="text-xs font-bold text-stone-500">BƯỚC 4</div>
+            <div class="font-extrabold text-sm mt-0.5">Điểm danh &amp; Mời bạn</div>
+          </button>
+        </div>
+
+        <!-- Step 1: Nhận 5 ngày Gold -->
+        <div id="hub-step-1" class="rounded-3xl bg-white border border-stone-200/80 p-6 sm:p-8 shadow-sm space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold">Miễn phí 0đ</span>
+              <h2 class="text-xl sm:text-2xl font-black mt-2">Bước 1: Nhận 5 ngày Locket Gold miễn phí</h2>
+            </div>
+            <div class="px-4 py-2 rounded-2xl bg-amber-50 border border-amber-200 text-right">
+              <div class="text-xs font-bold text-amber-800">Gói trải nghiệm Gold • 5 ngày</div>
+              <div class="text-lg font-black text-amber-600">0đ <span class="text-xs font-medium text-stone-500">/5 ngày</span></div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="space-y-1.5">
+              <label class="text-xs font-bold text-stone-600">Username hoặc liên kết Locket</label>
+              <div class="flex gap-2">
+                <input id="step1-username" type="text" placeholder="username hoặc https://locket.cam/..." class="flex-1 px-4 py-2.5 rounded-xl border border-stone-200 bg-stone-50 text-sm focus:outline-none focus:border-amber-500" />
+                <button type="button" onclick="checkLocketUser('step1-username')" class="px-4 py-2.5 rounded-xl bg-stone-900 text-white text-xs font-bold hover:bg-stone-700">Kiểm tra</button>
+              </div>
+            </div>
+            <div class="space-y-1.5">
+              <label class="text-xs font-bold text-stone-600">Mã mời bạn bè (tùy chọn)</label>
+              <input id="step1-invite" type="text" placeholder="Nhập username của người giới thiệu" class="w-full px-4 py-2.5 rounded-xl border border-stone-200 bg-stone-50 text-sm focus:outline-none focus:border-amber-500" />
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <button type="button" onclick="claimTrial()" class="px-6 py-3 rounded-2xl gold-grad text-[#1c1411] font-extrabold text-sm shadow-md hover:opacity-95 active:scale-95 transition-all">
+              Nhận 5 ngày Gold miễn phí →
+            </button>
+            <div id="step1-result" class="text-xs font-semibold text-stone-500"></div>
+          </div>
+        </div>
+
+        <!-- Step 2: Tạo hồ sơ DNS & Mô phỏng thao tác chuẩn iOS -->
+        <div id="hub-step-2" class="rounded-3xl bg-white border border-stone-200/80 p-6 sm:p-8 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-7 space-y-4">
+            <div>
+              <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">CMS • DoH • PKCS#7</span>
+              <h2 class="text-xl sm:text-2xl font-black mt-2">Bước 2: Tạo hồ sơ DNS &amp; Cài đặt iPhone</h2>
+            </div>
+
+            <div class="space-y-1.5">
+              <label class="text-xs font-bold text-stone-600">Username hoặc liên kết Locket</label>
+              <div class="flex gap-2">
+                <input id="step2-username" type="text" placeholder="username hoặc https://locket.cam/..." class="flex-1 px-4 py-2.5 rounded-xl border border-stone-200 bg-stone-50 text-sm focus:outline-none focus:border-amber-500" />
+                <button type="button" onclick="pasteTo('step2-username')" class="px-3.5 py-2.5 rounded-xl border border-stone-200 bg-stone-50 hover:bg-stone-100 text-xs font-bold" title="Dán nhanh">📋</button>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+              <button type="button" onclick="createDnsProfile()" class="px-5 py-3 rounded-2xl gold-grad text-[#1c1411] font-extrabold text-sm shadow-md hover:opacity-95 active:scale-95 transition-all">
+                Tạo cấu hình →
+              </button>
+              <button type="button" onclick="navigateTo('install-guide')" class="text-xs font-bold text-amber-700 underline underline-offset-2">
+                Xem chứng chỉ Root CA &amp; Hướng dẫn
+              </button>
+            </div>
+
+            <!-- Mini Tabs -->
+            <div class="pt-2 space-y-2">
+              <div class="flex gap-2 text-xs font-bold">
+                <button type="button" onclick="setMiniGuide(0)" class="mini-guide-btn px-3 py-1.5 rounded-lg bg-amber-400 text-[#1c1411]">1. Tải hồ sơ</button>
+                <button type="button" onclick="setMiniGuide(1)" class="mini-guide-btn px-3 py-1.5 rounded-lg bg-stone-100 text-stone-600">2. Cài hồ sơ</button>
+                <button type="button" onclick="setMiniGuide(2)" class="mini-guide-btn px-3 py-1.5 rounded-lg bg-stone-100 text-stone-600">3. Bật tin cậy</button>
+              </div>
+              <div id="mini-guide-text" class="p-3 rounded-xl bg-amber-50 border border-amber-200/70 text-xs text-stone-700">
+                Mở bằng trình duyệt Safari trên iPhone → bấm <strong>Tạo cấu hình</strong> → chọn <strong>Cho phép</strong> để tải tệp <code>.mobileconfig</code>.
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 dark-card rounded-3xl p-5 space-y-3">
+            <div class="text-xs font-bold text-amber-400 uppercase tracking-wider">Mô phỏng thao tác 4 bước</div>
+            <div class="space-y-2 text-xs">
+              <div class="p-3 rounded-xl bg-white/10 flex items-center gap-3"><span class="w-6 h-6 rounded-lg gold-grad text-[#1c1411] font-black flex items-center justify-center shrink-0">1</span><span><strong>BƯỚC 1:</strong> Tải Safari (.mobileconfig)</span></div>
+              <div class="p-3 rounded-xl bg-white/10 flex items-center gap-3"><span class="w-6 h-6 rounded-lg gold-grad text-[#1c1411] font-black flex items-center justify-center shrink-0">2</span><span><strong>BƯỚC 2:</strong> Cài Profile trong Cài đặt</span></div>
+              <div class="p-3 rounded-xl bg-white/10 flex items-center gap-3"><span class="w-6 h-6 rounded-lg gold-grad text-[#1c1411] font-black flex items-center justify-center shrink-0">3</span><span><strong>BƯỚC 3:</strong> Bật Tin Cậy chứng chỉ Root CA</span></div>
+              <div class="p-3 rounded-xl bg-white/10 flex items-center gap-3"><span class="w-6 h-6 rounded-lg gold-grad text-[#1c1411] font-black flex items-center justify-center shrink-0">4</span><span><strong>BƯỚC 4:</strong> Mở Locket tận hưởng 120s HD</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3: Kiểm tra kích hoạt -->
+        <div id="hub-step-3" class="rounded-3xl bg-white border border-stone-200/80 p-6 sm:p-8 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-6 space-y-4">
+            <h2 class="text-xl sm:text-2xl font-black">Bước 3: Kiểm tra Gold đã kích hoạt chưa?</h2>
+            <p class="text-xs sm:text-sm text-stone-600">Tra cứu trạng thái kết nối DoH, hạn sử dụng Gold và mã mời theo tài khoản Locket.</p>
+            <div class="flex gap-2">
+              <input id="step3-username" type="text" placeholder="Nhập username hoặc liên kết Locket" class="flex-1 px-4 py-2.5 rounded-xl border border-stone-200 bg-stone-50 text-sm focus:outline-none focus:border-amber-500" />
+              <button type="button" onclick="checkGoldStatus()" class="px-5 py-2.5 rounded-xl bg-[#1A1014] text-white text-xs font-bold hover:bg-stone-800">Kiểm tra</button>
+            </div>
+            <div id="step3-status-box" class="p-3.5 rounded-xl bg-stone-50 border border-stone-200 text-xs text-stone-600">
+              Nhập username để xem thời hạn Gold và trạng thái kích hoạt từ máy chủ.
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 rounded-2xl bg-[#fff8eb] border border-amber-200 p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-sm">Chẩn đoán định tuyến DNS &amp; chứng chỉ</span>
+              <button type="button" onclick="runDnsDiagnostic()" class="px-3 py-1.5 rounded-lg bg-white border border-amber-300 text-xs font-bold hover:bg-amber-50">Kiểm tra lại</button>
+            </div>
+            <div id="dns-diag-result" class="text-xs text-stone-700 space-y-1">
+              <div>Trạng thái: <span class="font-bold text-amber-700">Chưa kiểm tra</span></div>
+              <div>Độ trễ phản hồi: <span class="font-mono">-- ms</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 4: Điểm danh & Mời bạn -->
+        <div id="hub-step-4" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 rounded-3xl bg-white border border-stone-200/80 p-6 sm:p-8 shadow-sm space-y-4">
+            <h2 class="text-xl sm:text-2xl font-black">Bước 4: Điểm danh mỗi ngày (+1d)</h2>
+            <div class="grid grid-cols-7 gap-2" id="checkin-grid"></div>
+            <div class="flex gap-2 pt-1">
+              <input id="step4-username" type="text" placeholder="Nhập username Locket của bạn" class="flex-1 px-4 py-2.5 rounded-xl border border-stone-200 bg-stone-50 text-sm focus:outline-none focus:border-amber-500" />
+              <button type="button" onclick="dailyCheckin()" class="px-4 py-2.5 rounded-xl gold-grad text-[#1c1411] text-xs font-extrabold hover:opacity-95">Điểm danh nhận +1 ngày</button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 dark-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between gap-4">
+            <div class="space-y-2">
+              <span class="px-3 py-1 rounded-full bg-pink-500/20 text-pink-300 text-xs font-bold">MỜI BẠN BÈ NHẬN THƯỞNG</span>
+              <h3 class="text-2xl font-black text-amber-400">+7 ngày Gold / lượt</h3>
+              <p class="text-xs text-stone-300 leading-relaxed">Chia sẻ username của bạn làm mã mời. Khi bạn bè nhập mã ở Bước 1, cả hai đều nhận thêm 7 ngày Gold.</p>
+            </div>
+            <button type="button" onclick="copyInviteLink()" class="w-full py-3 rounded-2xl gold-grad text-[#1c1411] font-extrabold text-sm">
+              📋 Sao chép mã mời Quyen07
+            </button>
+          </div>
+        </div>
+
+        <!-- FAQ Accordion -->
+        <div class="rounded-3xl bg-white border border-stone-200/80 p-6 sm:p-8 shadow-sm space-y-4">
+          <h2 class="text-xl font-black">Giải đáp nhanh về Gold Hub &amp; DNS</h2>
+          <div id="faq-list" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <!-- Pricing Section -->
+      <div id="pricing-section" class="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-6">
+        <div class="text-center space-y-2">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold">✦ Admin đang mở Miễn phí toàn bộ</span>
+          <h2 class="text-3xl font-black">Chọn gói, nâng cấp ngay</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="rounded-3xl bg-white border border-stone-200 p-6 space-y-4 shadow-sm">
+            <div class="text-xs font-bold text-stone-500">TRIAL • GÓI DÙNG THỬ</div>
+            <div class="text-3xl font-black">Miễn phí <span class="text-sm font-medium text-stone-500">/ 1 ngày</span></div>
+            <p class="text-xs text-stone-600">Trải nghiệm nhanh toàn bộ tính năng quay 120s và Filter.</p>
+            <button type="button" onclick="scrollToHub()" class="w-full py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 font-bold text-sm">Kích hoạt ngay</button>
+          </div>
+
+          <div class="dark-card rounded-3xl p-6 space-y-4 shadow-xl border-2 border-amber-400">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-amber-400">PREMIUM • GÓI 1 NĂM</span>
+              <span class="px-2 py-0.5 rounded-full bg-amber-400 text-[#1c1411] text-[10px] font-black">PHỔ BIẾN</span>
+            </div>
+            <div class="text-3xl font-black text-white">Miễn phí <span class="text-sm line-through text-stone-400 font-normal">30.000đ</span></div>
+            <p class="text-xs text-stone-300">365 ngày sử dụng đầy đủ Locket Gold, Filter AI và Khung Widget.</p>
+            <button type="button" onclick="scrollToHub()" class="w-full py-2.5 rounded-xl gold-grad text-[#1c1411] font-extrabold text-sm">Nhận miễn phí →</button>
+          </div>
+
+          <div class="rounded-3xl bg-white border border-stone-200 p-6 space-y-4 shadow-sm">
+            <div class="text-xs font-bold text-pink-600">FOREVER • GÓI VĨNH VIỄN</div>
+            <div class="text-3xl font-black">Miễn phí <span class="text-sm line-through text-stone-400 font-normal">50.000đ</span></div>
+            <p class="text-xs text-stone-600">Dùng trọn đời tới 2099, ưu tiên cập nhật tên miền mới.</p>
+            <button type="button" onclick="scrollToHub()" class="w-full py-2.5 rounded-xl bg-stone-900 text-white hover:bg-stone-800 font-bold text-sm">Nhận ngay</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 10 VIP Features & Commitments -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-8">
+        <div class="rounded-3xl bg-white border border-stone-200/80 p-6 sm:p-8 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-2xl font-black">Đặc quyền Locket Gold v2.74.0</h2>
+            <span class="text-xs font-bold text-amber-700 bg-amber-100 px-3 py-1 rounded-full">35 Icons • 14 Camera Themes</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs font-bold">
+            <div class="p-3 rounded-xl bg-amber-50 border border-amber-200/60">🎥 Quay video dài</div>
+            <div class="p-3 rounded-xl bg-amber-50 border border-amber-200/60">📤 Đăng video</div>
+            <div class="p-3 rounded-xl bg-amber-50 border border-amber-200/60">🔒 Đăng ảnh riêng tư</div>
+            <div class="p-3 rounded-xl bg-amber-50 border border-amber-200/60">💛 Thay logo</div>
+            <div class="p-3 rounded-xl bg-amber-50 border border-amber-200/60">🎨 Thay nền Locket</div>
+            <div class="p-3 rounded-xl bg-amber-50 border border-amber-200/60">👥 Thêm bạn bè</div>
+            <div class="p-3 rounded-xl bg-amber-50 border border-amber-200/60">✍️ Viết caption dài</div>
+            <div class="p-3 rounded-xl bg-amber-50 border border-amber-200/60">🖼️ Khung widget</div>
+            <div class="p-3 rounded-xl bg-amber-50 border border-amber-200/60">✨ Filter AI</div>
+            <div class="p-3 rounded-xl bg-amber-50 border border-amber-200/60">📸 Photobooth</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 text-xs font-bold">
+          <div class="p-4 rounded-2xl bg-white border border-stone-200">🛡️ Không tải app thứ 3</div>
+          <div class="p-4 rounded-2xl bg-white border border-stone-200">☁️ Không đụng tới iCloud</div>
+          <div class="p-4 rounded-2xl bg-white border border-stone-200">🔐 Không cần tài khoản, mật khẩu</div>
+          <div class="p-4 rounded-2xl bg-white border border-stone-200">⚡ Chỉ đúng 2 bước cài đặt</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2: FILTER AI ==================== -->
+    <section id="page-filter-ai" class="page-view hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-8">
+        <div class="text-center space-y-2">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold">✦ Admin đang mở: Miễn phí không giới hạn</span>
+          <h1 class="text-3xl sm:text-4xl font-black">Chọn gói, nạp lượt Filter AI ngay</h1>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="rounded-3xl bg-white border border-stone-200 p-6 space-y-3">
+            <div class="text-xs font-bold text-stone-500">TRIAL • GÓI 20 LƯỢT</div>
+            <div class="text-2xl font-black">Miễn phí <span class="text-sm line-through text-stone-400 font-normal">5.000đ</span></div>
+            <div class="text-xs text-stone-600">+20 lượt tạo ảnh Filter AI &amp; Sticker AI</div>
+          </div>
+          <div class="dark-card rounded-3xl p-6 space-y-3 border-2 border-amber-400">
+            <div class="text-xs font-bold text-amber-400">PREMIUM • GÓI 50 LƯỢT</div>
+            <div class="text-2xl font-black">Miễn phí <span class="text-sm line-through text-stone-400 font-normal">10.000đ</span></div>
+            <div class="text-xs text-stone-300">+50 lượt tạo ảnh Filter AI &amp; Sticker AI</div>
+          </div>
+          <div class="rounded-3xl bg-white border border-stone-200 p-6 space-y-3">
+            <div class="text-xs font-bold text-pink-600">VIP • GÓI 100 LƯỢT</div>
+            <div class="text-2xl font-black">Miễn phí <span class="text-sm line-through text-stone-400 font-normal">20.000đ</span></div>
+            <div class="text-xs text-stone-600">+100 lượt tạo ảnh Filter AI &amp; Sticker AI</div>
+          </div>
+        </div>
+
+        <div class="rounded-3xl bg-white border border-stone-200 p-6 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <h2 class="text-xl font-black">Trình thiết kế Filter AI &amp; Sticker AI</h2>
+            <div class="flex gap-2">
+              <button type="button" onclick="setAiMode('filter')" id="ai-mode-filter" class="px-4 py-2 rounded-xl bg-amber-400 text-[#1c1411] text-xs font-bold">Filter AI</button>
+              <button type="button" onclick="setAiMode('sticker')" id="ai-mode-sticker" class="px-4 py-2 rounded-xl bg-stone-100 text-stone-600 text-xs font-bold">Sticker AI</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-5 space-y-3">
+              <div class="text-xs font-bold text-stone-500 uppercase">Mẫu gợi ý nhanh</div>
+              <div id="ai-presets" class="grid grid-cols-2 gap-2"></div>
+            </div>
+            <div class="lg:col-span-7 rounded-2xl bg-stone-50 border border-stone-200 p-5 flex flex-col items-center justify-center gap-4 min-h-[260px]">
+              <canvas id="ai-preview-canvas" width="400" height="240" class="rounded-xl border border-stone-200 bg-white max-w-full"></canvas>
+              <div class="flex flex-wrap gap-2">
+                <label class="px-4 py-2 rounded-xl bg-[#1A1014] text-white text-xs font-bold cursor-pointer hover:bg-stone-800">
+                  Chọn ảnh
+                  <input type="file" accept="image/*" class="hidden" onchange="loadAiImage(event)" />
+                </label>
+                <button type="button" onclick="downloadAiCanvas()" class="px-4 py-2 rounded-xl gold-grad text-[#1c1411] text-xs font-extrabold">Tải PNG</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3: TUY CHINH (WIDGET / CAPTION / PHOTOBOOTH) ==================== -->
+    <section id="page-tuy-chinh" class="page-view hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-6">
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="switchCustomTab('widget')" data-ctab="widget" class="ctab-btn px-4 py-2 rounded-full text-xs font-bold bg-amber-400 text-[#1c1411]">Khung Widget</button>
+          <button type="button" onclick="switchCustomTab('caption')" data-ctab="caption" class="ctab-btn px-4 py-2 rounded-full text-xs font-bold bg-white border border-stone-200 text-stone-600">Chú Thích Caption</button>
+          <button type="button" onclick="switchCustomTab('photobooth')" data-ctab="photobooth" class="ctab-btn px-4 py-2 rounded-full text-xs font-bold bg-white border border-stone-200 text-stone-600">Khung Photobooth</button>
+        </div>
+
+        <div class="rounded-3xl bg-white border border-stone-200 p-6 space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h1 id="custom-title" class="text-2xl font-black">KHUNG WIDGET – Đổi khung widget</h1>
+              <p class="text-xs text-stone-500">Xem trước 1024x1024 và gửi trực tiếp lên App Locket.</p>
+            </div>
+            <div class="flex gap-2">
+              <input id="custom-username" type="text" placeholder="@ username hoặc link Locket" class="px-3.5 py-2 rounded-xl border border-stone-200 bg-stone-50 text-xs w-56" />
+              <button type="button" onclick="checkLocketUser('custom-username')" class="px-4 py-2 rounded-xl gold-grad text-[#1c1411] text-xs font-extrabold">Kết nối ngay →</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Left Preview -->
+            <div class="lg:col-span-5 space-y-4">
+              <div class="aspect-square rounded-3xl bg-gradient-to-br from-amber-100 via-pink-50 to-amber-50 border-4 border-amber-400 p-6 flex flex-col items-center justify-center text-center shadow-inner relative">
+                <span id="widget-badge-preview" class="px-3 py-1 rounded-full gold-grad text-[#1c1411] text-xs font-black shadow">GOLD 2099</span>
+                <div class="my-auto text-5xl">🖼️</div>
+                <div id="widget-frame-name" class="font-extrabold text-sm">Locket Gold Viền Kép – GOLD 2099</div>
+                <div id="widget-caption-preview" class="text-xs text-stone-600 mt-1">Quyen07 Gold • 1024x1024</div>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="syncMtmConfig()" class="py-2.5 px-3 rounded-xl bg-[#1A1014] text-white text-xs font-bold">Ghép Khung HD trên Server</button>
+                <button type="button" onclick="showToast('Đã xuất ảnh Widget 1024x1024!', 'success')" class="py-2.5 px-3 rounded-xl border border-stone-200 bg-white text-xs font-bold">Tải ảnh Widget 1024x1024</button>
+              </div>
+            </div>
+
+            <!-- Right Frames -->
+            <div class="lg:col-span-7 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="font-extrabold text-sm">Chọn khung (16 mẫu)</div>
+                <div class="flex flex-wrap gap-1.5" id="frame-filters">
+                  <button type="button" onclick="filterFrames('all')" class="ff-btn px-3 py-1 rounded-lg bg-amber-400 text-[#1c1411] text-xs font-bold">Tất cả 16</button>
+                  <button type="button" onclick="filterFrames('luxury')" class="ff-btn px-3 py-1 rounded-lg bg-stone-100 text-stone-600 text-xs font-bold">Sang trọng 4</button>
+                  <button type="button" onclick="filterFrames('festive')" class="ff-btn px-3 py-1 rounded-lg bg-stone-100 text-stone-600 text-xs font-bold">Lễ hội 4</button>
+                  <button type="button" onclick="filterFrames('cute')" class="ff-btn px-3 py-1 rounded-lg bg-stone-100 text-stone-600 text-xs font-bold">Dễ thương 4</button>
+                  <button type="button" onclick="filterFrames('cyber')" class="ff-btn px-3 py-1 rounded-lg bg-stone-100 text-stone-600 text-xs font-bold">Cyber 4</button>
+                </div>
+              </div>
+              <div id="frame-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 4: INSTALL GUIDE ==================== -->
+    <section id="page-install-guide" class="page-view hidden">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 py-10 space-y-6">
+        <div class="space-y-2">
+          <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">DÀNH RIÊNG CHO IPHONE</span>
+          <h1 class="text-3xl font-black">Hướng dẫn cài đặt DNS (5 bước)</h1>
+          <div class="flex flex-wrap gap-2 text-xs font-bold">
+            <span class="px-3 py-1 rounded-full bg-white border border-stone-200">5 bước</span>
+            <span class="px-3 py-1 rounded-full bg-white border border-stone-200">Chỉ dùng Safari</span>
+            <span class="px-3 py-1 rounded-full bg-white border border-stone-200">Không cần jailbreak</span>
+          </div>
+        </div>
+
+        <div class="space-y-3" id="install-steps-list"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Floating AI Assistant Button -->
+  <button type="button" onclick="toggleAiChat()" class="fixed bottom-5 right-5 z-40 px-4 py-3 rounded-full bg-[#1A1014] text-white shadow-xl border border-amber-400/40 flex items-center gap-2 hover:scale-105 transition-transform">
+    <span>👑</span>
+    <span class="text-xs font-extrabold">Trợ lý AI</span>
+    <span class="px-1.5 py-0.5 rounded-full bg-pink-500 text-white text-[10px] font-bold">24/7</span>
+  </button>
+
+  <!-- AI Chat Drawer -->
+  <div id="ai-chat-box" class="fixed bottom-20 right-5 z-50 w-80 sm:w-96 rounded-3xl bg-white border border-stone-200 shadow-2xl hidden flex-col overflow-hidden">
+    <div class="p-4 bg-[#1A1014] text-white flex items-center justify-between">
+      <div class="font-bold text-sm">👑 Trợ lý AI Quyen07 24/7</div>
+      <button type="button" onclick="toggleAiChat()" class="text-xs px-2 py-1 rounded bg-white/10">✕</button>
+    </div>
+    <div id="ai-chat-messages" class="p-4 space-y-2.5 h-60 overflow-y-auto text-xs bg-stone-50">
+      <div class="p-3 rounded-2xl bg-white border border-stone-200">Xin chào! Mình có thể hướng dẫn cài DNS Safari iOS, bật tin cậy Root CA hoặc kiểm tra kích hoạt Locket Gold cho bạn.</div>
+    </div>
+    <form onsubmit="sendAiMessage(event)" class="p-3 border-t border-stone-200 flex gap-2 bg-white">
+      <input id="ai-chat-input" type="text" placeholder="Hỏi cách cài DNS, lỗi Root CA..." class="flex-1 px-3 py-2 rounded-xl border border-stone-200 text-xs focus:outline-none focus:border-amber-500" />
+      <button type="submit" class="px-3.5 py-2 rounded-xl gold-grad text-[#1c1411] text-xs font-extrabold">Gửi</button>
+    </form>
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t border-stone-200/80 bg-white/70 py-10 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-2 md:grid-cols-4 gap-6 text-xs">
+      <div class="space-y-2">
+        <div class="font-black text-sm">Quyen07 Gold</div>
+        <p class="text-stone-500">Cổng Locket Gold DNS v2.74.0 • 120s HD • iOS 17–27.</p>
+      </div>
+      <div class="space-y-1.5">
+        <div class="font-bold">Gold Hub &amp; Nâng cấp</div>
+        <div><button type="button" onclick="scrollToHub()" class="text-stone-600 hover:text-amber-600">Nhận 5 ngày miễn phí</button></div>
+        <div><button type="button" onclick="scrollToPricing()" class="text-stone-600 hover:text-amber-600">Bảng giá Locket Gold</button></div>
+      </div>
+      <div class="space-y-1.5">
+        <div class="font-bold">Công cụ</div>
+        <div><button type="button" onclick="navigateTo('filter-ai')" class="text-stone-600 hover:text-amber-600">Filter AI &amp; Sticker</button></div>
+        <div><button type="button" onclick="navigateTo('tuy-chinh', 'widget')" class="text-stone-600 hover:text-amber-600">Khung Widget &amp; Photobooth</button></div>
+      </div>
+      <div class="space-y-1.5">
+        <div class="font-bold">Hệ thống</div>
+        <div><button type="button" onclick="navigateTo('install-guide')" class="text-stone-600 hover:text-amber-600">Hướng dẫn cài Safari</button></div>
+        <div class="text-stone-500">© 2026 Quyen07 • v2.74.0 • Build 4874</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const FRAMES = [
+      { id: 1, cat: 'luxury', name: 'GOLD 2099', badge: 'GOLD 2099' },
+      { id: 2, cat: 'luxury', name: 'SIGNATURE', badge: 'SIGNATURE' },
+      { id: 3, cat: 'luxury', name: 'ROYAL VIP', badge: 'ROYAL VIP' },
+      { id: 4, cat: 'luxury', name: 'Ngọc Trai Đen', badge: 'PEARL' },
+      { id: 5, cat: 'festive', name: 'Tết Rực Rỡ', badge: 'TẾT 2026' },
+      { id: 6, cat: 'festive', name: 'Đèn Lồng Hội An', badge: 'HỘI AN' },
+      { id: 7, cat: 'festive', name: 'Pháo Hoa Đêm', badge: 'FIREWORK' },
+      { id: 8, cat: 'festive', name: 'Hoa Đào Xuân', badge: 'SPRING' },
+      { id: 9, cat: 'cute', name: 'Pastel Mây Hồng', badge: 'CUTE' },
+      { id: 10, cat: 'cute', name: 'Gấu Bông Mint', badge: 'BEAR' },
+      { id: 11, cat: 'cute', name: 'Mèo Con Y2K', badge: 'MEOW' },
+      { id: 12, cat: 'cute', name: 'Bánh Kem Dâu', badge: 'SWEET' },
+      { id: 13, cat: 'cyber', name: 'Cyber Neon 2077', badge: 'CYBER' },
+      { id: 14, cat: 'cyber', name: 'Hoàng Gia Filigree', badge: 'FILIGREE' },
+      { id: 15, cat: 'cyber', name: 'Kính Mờ Bạch Kim', badge: 'PLATINUM' },
+      { id: 16, cat: 'cyber', name: 'Matrix Gold', badge: 'MATRIX' }
+    ];
+
+    const AI_PRESETS = [
+      { name: 'Quyen07 Gold', filter: 'contrast(1.1) saturate(1.25) sepia(0.18)' },
+      { name: 'Midnight CCD', filter: 'contrast(1.2) brightness(0.92) hue-rotate(-10deg)' },
+      { name: 'Pastel Bloom', filter: 'brightness(1.08) saturate(1.15) contrast(0.95)' },
+      { name: 'Matcha Film', filter: 'sepia(0.2) hue-rotate(45deg) saturate(1.1)' },
+      { name: 'Sticker Y2K', filter: 'saturate(1.4) contrast(1.15)' },
+      { name: 'Looksmaxxin', filter: 'contrast(1.15) brightness(1.05)' }
+    ];
+
+    const FAQS = [
+      { q: 'Cài DNS có mất ảnh hay đụng iCloud không?', a: 'Không. Hồ sơ DNS chỉ định tuyến tên miền cần thiết cho Locket, không yêu cầu mật khẩu Locket hay Apple ID.' },
+      { q: 'Tại sao phải bật Tin cậy chứng chỉ Root CA?', a: 'Bước Tin cậy chứng nhận trong Cài đặt → Giới thiệu giúp iOS xác nhận hồ sơ để kích hoạt quay 120s và Filter AI.' },
+      { q: 'Mình đang bật VPN 1.1.1.1 hoặc AdGuard có dùng chung được không?', a: 'Bạn cần tạm tắt 1.1.1.1, AdGuard hoặc Shadowrocket trong lúc kích hoạt để DNS hoạt động chính xác.' },
+      { q: 'Điểm danh và Mời bạn hoạt động thế nào?', a: 'Mỗi ngày điểm danh nhận +1 ngày Gold; mời mỗi bạn mới nhận thêm +7 ngày Gold.' }
+    ];
+
+    const INSTALL_STEPS = [
+      { title: '1. Mở link cài bằng Safari', desc: 'Sử dụng Safari mặc định trên iPhone → bấm Tạo cấu hình và chọn Cho phép tải về.' },
+      { title: '2. Mở hồ sơ đã tải trong Cài đặt', desc: 'Vào Cài đặt → Đã tải về hồ sơ → bấm Cài đặt và nhập mật mã mở khóa iPhone.' },
+      { title: '3. Xác nhận định tuyến DNS', desc: 'Vào Cài đặt chung → Quản lý VPN & Thiết bị → DNS (nhớ tắt 1.1.1.1, AdGuard, Shadowrocket).' },
+      { title: '4. Bật tin cậy chứng chỉ gốc Root CA', desc: 'Vào Cài đặt chung → Giới thiệu → Cài đặt tin cậy chứng nhận → gạt BẬT các chứng chỉ Root CA.' },
+      { title: '5. Khởi động lại ứng dụng Locket', desc: 'Vuốt đóng hoàn toàn ứng dụng Locket khỏi đa nhiệm iOS và mở lại 2 lần.' }
+    ];
+
+    let currentFrameFilter = 'all';
+    let currentAiFilter = AI_PRESETS[0].filter;
+    let loadedAiImg = null;
+    let checkedDays = [true, false, false, false, false, false, false];
+
+    function showToast(msg, type = 'info') {
+      const box = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const cls = type === 'success' ? 'bg-emerald-600 text-white' : type === 'warn' ? 'bg-amber-500 text-[#1c1411]' : 'bg-[#1A1014] text-white';
+      el.className = `pointer-events-auto px-4 py-2.5 rounded-xl shadow-xl text-xs font-bold ${cls} transition-all`;
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => el.remove(), 3000);
+    }
+
+    async function callUpstreamApi(endpoint, options = {}) {
+      try {
+        const res = await fetch(endpoint, {
+          headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
+          ...options
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const ct = res.headers.get('content-type') || '';
+        return ct.includes('application/json') ? await res.json() : await res.text();
+      } catch (err) {
+        return { _proxyUnavailable: true, error: err.message };
+      }
+    }
+
+    function navigateTo(page, customTab = 'widget') {
+      document.querySelectorAll('.page-view').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`page-${page}`).classList.remove('hidden');
+      if (page === 'tuy-chinh') switchCustomTab(customTab);
+      document.querySelectorAll('.nav-pill').forEach(btn => {
+        const match = btn.dataset.nav === page || (page === 'tuy-chinh' && btn.dataset.nav === customTab);
+        btn.className = match
+          ? 'nav-pill shrink-0 px-3.5 py-1.5 rounded-full bg-amber-400 text-[#1c1411] transition-all'
+          : 'nav-pill shrink-0 px-3.5 py-1.5 rounded-full text-stone-600 hover:bg-amber-50 transition-all';
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function scrollToHub() {
+      navigateTo('home');
+      setTimeout(() => document.getElementById('gold-hub').scrollIntoView({ behavior: 'smooth' }), 80);
+    }
+
+    function scrollToPricing() {
+      navigateTo('home');
+      setTimeout(() => document.getElementById('pricing-section').scrollIntoView({ behavior: 'smooth' }), 80);
+    }
+
+    function jumpToStep(num) {
+      navigateTo('home');
+      setTimeout(() => document.getElementById(`hub-step-${num}`).scrollIntoView({ behavior: 'smooth' }), 80);
+    }
+
+    function refreshAll() {
+      showToast('Đã làm mới trạng thái hệ thống Quyen07 Gold.', 'success');
+    }
+
+    function pasteTo(id) {
+      if (navigator.clipboard && navigator.clipboard.readText) {
+        navigator.clipboard.readText().then(t => {
+          document.getElementById(id).value = t;
+          showToast('Đã dán nội dung.', 'success');
+        }).catch(() => showToast('Vui lòng dán thủ công vào ô nhập.', 'warn'));
+      }
+    }
+
+    async function checkLocketUser(inputId) {
+      const val = document.getElementById(inputId).value.trim();
+      if (!val) return showToast('Vui lòng nhập username hoặc link Locket.', 'warn');
+      showToast(`Đang kiểm tra tài khoản ${val}...`);
+      const data = await callUpstreamApi(`/api/locket/check?username=${encodeURIComponent(val)}`);
+      if (data._proxyUnavailable) {
+        showToast(`Đã kết nối cục bộ cho ${val} (chờ proxy Vercel khi deploy).`, 'info');
+      } else {
+        showToast(`Đã xác thực tài khoản ${val}!`, 'success');
+      }
+    }
+
+    async function claimTrial() {
+      const user = document.getElementById('step1-username').value.trim();
+      const invite = document.getElementById('step1-invite').value.trim();
+      if (!user) return showToast('Nhập username Locket ở Bước 1 trước nhé.', 'warn');
+      const out = document.getElementById('step1-result');
+      out.textContent = 'Đang gửi yêu cầu kích hoạt 5 ngày Gold...';
+      const data = await callUpstreamApi('/api/trial/claim', {
+        method: 'POST',
+        body: JSON.stringify({ username: user, inviteCode: invite })
+      });
+      if (data._proxyUnavailable) {
+        out.textContent = `Đã ghi nhận yêu cầu cho "${user}" (tự động gọi server gốc khi chạy trên Vercel).`;
+        showToast('Yêu cầu nhận 5 ngày đã sẵn sàng qua Vercel Proxy!', 'info');
+      } else {
+        out.textContent = data.message || `Đã kích hoạt 5 ngày Gold cho ${user}!`;
+        showToast('Kích hoạt 5 ngày Gold thành công!', 'success');
+      }
+    }
+
+    async function createDnsProfile() {
+      const user = document.getElementById('step2-username').value.trim();
+      if (!user) return showToast('Vui lòng nhập username Locket ở Bước 2.', 'warn');
+      showToast(`Đang tạo hồ sơ .mobileconfig cho ${user}...`);
+      const targetUrl = `/api/dns/profile?username=${encodeURIComponent(user)}`;
+      const test = await callUpstreamApi(targetUrl);
+      if (test._proxyUnavailable) {
+        showToast('Chức năng tạo .mobileconfig động sẽ kết nối qua Vercel Proxy khi bạn deploy.', 'warn');
+      } else {
+        window.location.href = targetUrl;
+      }
+    }
+
+    async function checkGoldStatus() {
+      const user = document.getElementById('step3-username').value.trim();
+      if (!user) return showToast('Nhập username cần kiểm tra.', 'warn');
+      const box = document.getElementById('step3-status-box');
+      box.textContent = 'Đang tra cứu từ máy chủ...';
+      const data = await callUpstreamApi(`/api/gold/status?username=${encodeURIComponent(user)}`);
+      if (data._proxyUnavailable) {
+        box.textContent = `Chưa kết nối được API gốc trong khung xem trước (khi chạy trên Vercel sẽ tra cứu trực tiếp trạng thái của ${user}).`;
+      } else {
+        box.textContent = JSON.stringify(data);
+      }
+    }
+
+    async function runDnsDiagnostic() {
+      const t0 = performance.now();
+      const box = document.getElementById('dns-diag-result');
+      const data = await callUpstreamApi('/api/dns/diagnose');
+      const ms = Math.round(performance.now() - t0);
+      if (data._proxyUnavailable) {
+        box.innerHTML = `<div>Trạng thái: <span class="font-bold text-amber-700">Thiết bị hiện tại chưa qua DNS Quyen07 (hoặc đang xem trước)</span></div><div>Độ trễ phản hồi: <span class="font-mono">${ms} ms</span></div>`;
+      } else {
+        box.innerHTML = `<div>Trạng thái: <span class="font-bold text-emerald-700">${data.status || 'Đã kết nối DNS'}</span></div><div>Độ trễ phản hồi: <span class="font-mono">${ms} ms</span></div>`;
+      }
+    }
+
+    function renderCheckin() {
+      const grid = document.getElementById('checkin-grid');
+      grid.innerHTML = checkedDays.map((done, idx) => `
+        <div class="p-2.5 rounded-xl border text-center ${idx === 6 ? 'border-pink-400 bg-pink-50' : done ? 'border-amber-400 bg-amber-100' : 'border-stone-200 bg-stone-50'}">
+          <div class="text-[10px] font-bold">T${idx + 1}</div>
+          <div class="text-sm font-black mt-0.5">${idx === 6 ? '👑' : done ? '✓' : '+1d'}</div>
+        </div>
+      `).join('');
+    }
+
+    async function dailyCheckin() {
+      const user = document.getElementById('step4-username').value.trim();
+      if (!user) return showToast('Nhập username Locket để điểm danh.', 'warn');
+      const nextIdx = checkedDays.findIndex(v => !v);
+      if (nextIdx !== -1) checkedDays[nextIdx] = true;
+      renderCheckin();
+      await callUpstreamApi('/api/checkin', { method: 'POST', body: JSON.stringify({ username: user }) });
+      showToast(`Đã điểm danh +1 ngày cho ${user}!`, 'success');
+    }
+
+    function copyInviteLink() {
+      const code = 'quyen07';
+      if (navigator.clipboard) navigator.clipboard.writeText(code).catch(() => {});
+      showToast(`Đã sao chép mã mời: ${code}`, 'success');
+    }
+
+    function setMiniGuide(idx) {
+      const texts = [
+        'Mở bằng trình duyệt Safari trên iPhone → bấm <strong>Tạo cấu hình</strong> → chọn <strong>Cho phép</strong> để tải tệp <code>.mobileconfig</code>.',
+        'Vào <strong>Cài đặt → Đã tải về hồ sơ</strong> → bấm <strong>Cài đặt</strong> và nhập mật mã máy.',
+        'Vào <strong>Cài đặt chung → Giới thiệu → Cài đặt tin cậy chứng nhận</strong> → bật tin cậy chứng chỉ Root CA.'
+      ];
+      document.getElementById('mini-guide-text').innerHTML = texts[idx];
+      document.querySelectorAll('.mini-guide-btn').forEach((b, i) => {
+        b.className = i === idx
+          ? 'mini-guide-btn px-3 py-1.5 rounded-lg bg-amber-400 text-[#1c1411]'
+          : 'mini-guide-btn px-3 py-1.5 rounded-lg bg-stone-100 text-stone-600';
+      });
+    }
+
+    function renderFrames() {
+      const grid = document.getElementById('frame-grid');
+      const items = FRAMES.filter(f => currentFrameFilter === 'all' || f.cat === currentFrameFilter);
+      grid.innerHTML = items.map(f => `
+        <button type="button" onclick="selectFrame(${f.id})" class="p-3 rounded-2xl border border-stone-200 bg-stone-50 hover:border-amber-400 text-left space-y-1 transition-all">
+          <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">${f.badge}</span>
+          <div class="font-bold text-xs pt-1">${f.name}</div>
+        </button>
+      `).join('');
+    }
+
+    function filterFrames(cat) {
+      currentFrameFilter = cat;
+      document.querySelectorAll('.ff-btn').forEach(b => {
+        const active = b.getAttribute('onclick').includes(`'${cat}'`);
+        b.className = active
+          ? 'ff-btn px-3 py-1 rounded-lg bg-amber-400 text-[#1c1411] text-xs font-bold'
+          : 'ff-btn px-3 py-1 rounded-lg bg-stone-100 text-stone-600 text-xs font-bold';
+      });
+      renderFrames();
+    }
+
+    function selectFrame(id) {
+      const f = FRAMES.find(x => x.id === id);
+      if (!f) return;
+      document.getElementById('widget-badge-preview').textContent = f.badge;
+      document.getElementById('widget-frame-name').textContent = f.name;
+      showToast(`Đã chọn khung ${f.name}`, 'info');
+    }
+
+    function switchCustomTab(tab) {
+      const titles = {
+        widget: 'KHUNG WIDGET – Đổi khung widget',
+        caption: 'CHÚ THÍCH CAPTION – Tùy chỉnh 172 mẫu Caption',
+        photobooth: 'KHUNG PHOTOBOOTH – Ghép khung Photobooth 1024x1024'
+      };
+      document.getElementById('custom-title').textContent = titles[tab] || titles.widget;
+      document.querySelectorAll('.ctab-btn').forEach(b => {
+        const active = b.dataset.ctab === tab;
+        b.className = active
+          ? 'ctab-btn px-4 py-2 rounded-full text-xs font-bold bg-amber-400 text-[#1c1411]'
+          : 'ctab-btn px-4 py-2 rounded-full text-xs font-bold bg-white border border-stone-200 text-stone-600';
+      });
+    }
+
+    async function syncMtmConfig() {
+      const user = document.getElementById('custom-username').value.trim();
+      if (!user) return showToast('Nhập username Locket trước khi ghép khung lên Server.', 'warn');
+      const res = await callUpstreamApi('/api/widget/sync', { method: 'POST', body: JSON.stringify({ username: user }) });
+      if (res._proxyUnavailable) {
+        showToast(`Đã chuẩn bị đồng bộ cho ${user} qua Vercel Proxy.`, 'info');
+      } else {
+        showToast(`Đã đồng bộ khung lên app Locket cho ${user}!`, 'success');
+      }
+    }
+
+    function drawAiCanvas() {
+      const canvas = document.getElementById('ai-preview-canvas');
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.filter = currentAiFilter;
+      if (loadedAiImg) {
+        ctx.drawImage(loadedAiImg, 0, 0, canvas.width, canvas.height);
+      } else {
+        const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+        grad.addColorStop(0, '#fbbf24');
+        grad.addColorStop(0.5, '#f472b6');
+        grad.addColorStop(1, '#fb923c');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.filter = 'none';
+        ctx.fillStyle = '#1c1411';
+        ctx.font = 'bold 18px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('Quyen07 Filter AI Preview', canvas.width / 2, canvas.height / 2);
+      }
+    }
+
+    function loadAiImage(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const img = new Image();
+      img.onload = () => { loadedAiImg = img; drawAiCanvas(); };
+      img.src = URL.createObjectURL(file);
+    }
+
+    function downloadAiCanvas() {
+      const canvas = document.getElementById('ai-preview-canvas');
+      const a = document.createElement('a');
+      a.href = canvas.toDataURL('image/png');
+      a.download = 'quyen07-filter-ai.png';
+      a.click();
+      showToast('Đã tải ảnh Filter AI PNG!', 'success');
+    }
+
+    function setAiMode(mode) {
+      document.getElementById('ai-mode-filter').className = mode === 'filter'
+        ? 'px-4 py-2 rounded-xl bg-amber-400 text-[#1c1411] text-xs font-bold'
+        : 'px-4 py-2 rounded-xl bg-stone-100 text-stone-600 text-xs font-bold';
+      document.getElementById('ai-mode-sticker').className = mode === 'sticker'
+        ? 'px-4 py-2 rounded-xl bg-amber-400 text-[#1c1411] text-xs font-bold'
+        : 'px-4 py-2 rounded-xl bg-stone-100 text-stone-600 text-xs font-bold';
+    }
+
+    function toggleAiChat() {
+      const box = document.getElementById('ai-chat-box');
+      box.classList.toggle('hidden');
+      box.classList.toggle('flex');
+    }
+
+    function sendAiMessage(e) {
+      e.preventDefault();
+      const inp = document.getElementById('ai-chat-input');
+      const text = inp.value.trim();
+      if (!text) return;
+      const box = document.getElementById('ai-chat-messages');
+      box.innerHTML += `<div class="p-2.5 rounded-2xl bg-amber-100 text-[#1c1411] ml-8 text-right font-medium">${text.replace(/</g, '&lt;')}</div>`;
+      inp.value = '';
+      setTimeout(() => {
+        box.innerHTML += `<div class="p-2.5 rounded-2xl bg-white border border-stone-200 mr-6">Bạn hãy mở trang bằng Safari trên iPhone, tải hồ sơ DNS ở Bước 2 rồi vào <strong>Cài đặt → Giới thiệu → Cài đặt tin cậy chứng nhận</strong> để bật Root CA nhé!</div>`;
+        box.scrollTop = box.scrollHeight;
+      }, 300);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCheckin();
+      renderFrames();
+      drawAiCanvas();
+
+      document.getElementById('ai-presets').innerHTML = AI_PRESETS.map((p, idx) => `
+        <button type="button" onclick="currentAiFilter='${p.filter}';drawAiCanvas();showToast('Đã áp dụng ${p.name}')" class="p-3 rounded-xl border border-stone-200 bg-stone-50 hover:border-amber-400 text-left text-xs font-bold">${p.name}</button>
+      `).join('');
+
+      document.getElementById('faq-list').innerHTML = FAQS.map(f => `
+        <details class="p-4 rounded-2xl bg-stone-50 border border-stone-200">
+          <summary class="font-bold text-sm cursor-pointer">${f.q}</summary>
+          <p class="text-xs text-stone-600 mt-2 leading-relaxed">${f.a}</p>
+        </details>
+      `).join('');
+
+      document.getElementById('install-steps-list').innerHTML = INSTALL_STEPS.map((st, idx) => `
+        <div class="p-5 rounded-2xl bg-[#fff8eb] border border-amber-200 flex items-start gap-4">
+          <div class="w-9 h-9 rounded-xl gold-grad text-[#1c1411] font-black flex items-center justify-center shrink-0">${idx + 1}</div>
+          <div>
+            <div class="font-extrabold text-sm">${st.title}</div>
+            <p class="text-xs text-stone-600 mt-1">${st.desc}</p>
+          </div>
+        </div>
+      `).join('');
+    });
+  </script>
+</body>
+</html>
