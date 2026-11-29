@@ -23,10 +23,12 @@ module.exports = async (req, res) => {
     }
 
     let xml = rawText.slice(xmlStart, plistEnd + '</plist>'.length);
-    xml = xml
-      .replace(/LichtIos\s*Thanh\s*Bình/gi, 'Quyen07')
+     xml = xml
+      .replace(/LichtIos\s*Thanh\s*B[iìíịỉĩ]nh/gi, 'Quyen07')
       .replace(/LichtIos/gi, 'Quyen07')
-      .replace(/Thanh\s*Bình/gi, 'Quyen07');
+      .replace(/Thanh\s*B[iìíịỉĩ]nh/gi, '')
+      .replace(/Quyen07\s+Quyen07/gi, 'Quyen07')
+      .replace(/  +/g, ' ');
 
     res.setHeader('Content-Type', 'application/x-apple-aspen-config; charset=utf-8');
     res.setHeader('Content-Disposition', 'attachment; filename="quyen07_locket_gold.mobileconfig"');
