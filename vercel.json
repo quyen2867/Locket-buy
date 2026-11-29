@@ -1,19 +1,19 @@
 {
   "rewrites": [
     {
-      "source": "/api/:path*",
-      "destination": "https://lichtios-web-production.up.railway.app/api/:path*"
+      "source": "/api/hub/:path*",
+      "destination": "https://lichtios-web-production.up.railway.app/api/hub/:path*"
     },
     {
-      "source": "/locket_gold.mobileconfig",
-      "destination": "https://lichtios-web-production.up.railway.app/locket_gold.mobileconfig"
+      "source": "/api/dns/:path*",
+      "destination": "https://lichtios-web-production.up.railway.app/api/dns/:path*"
     },
     {
       "source": "/ca.crt",
       "destination": "https://lichtios-web-production.up.railway.app/ca.crt"
     },
     {
-      "source": "/((?!api/|locket_gold\\.mobileconfig|ca\\.crt).*)",
+      "source": "/((?!api/|ca\\.crt).*)",
       "destination": "/index.html"
     }
   ]

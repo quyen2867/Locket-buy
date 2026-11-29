@@ -774,7 +774,8 @@
         showToast(data.message || data.error || 'Không thể tạo cấu hình DNS lúc này.', 'warn');
         return;
       }
-      const mcUrl = `${UPSTREAM_ORIGIN}${data.mobileconfig_url}`;
+      const qs = data.mobileconfig_url && data.mobileconfig_url.includes('?') ? data.mobileconfig_url.slice(data.mobileconfig_url.indexOf('?')) : '';
+      const mcUrl = `/api/mobileconfig${qs}`;
       const guideBox = document.getElementById('mini-guide-text');
       guideBox.innerHTML = `
         <div class="space-y-2">
