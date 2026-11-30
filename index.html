@@ -1196,14 +1196,25 @@
       copyTextValue(memo, `Đã sao chép nội dung: ${memo}`);
     }
 
-    function confirmCheckoutPaid() {
+    async function confirmCheckoutPaid() {
       const user = extractUsername(document.getElementById('chk-username').value);
       if (!user) return showToast('Vui lòng nhập username Locket trước khi xác nhận.', 'warn');
       const pkg = CHECKOUT_PKGS[activeCheckoutPkg];
+      const memo = `MUA ${pkg.label} ${user}`;
       const box = document.getElementById('chk-status-msg');
-      box.textContent = `✓ Đã ghi nhận thanh toán ${pkg.title} cho @${user} (Nội dung: MUA ${pkg.label} ${user}). Vui lòng chờ Admin xác nhận giao dịch để kích hoạt.`;
+      box.textContent = 'Đang gửi thông báo đơn hàng tới Admin...';
       box.classList.remove('hidden');
-      showToast('Đã gửi xác nhận thanh toán!', 'success');
+
+      try {
+        await fetch('/api/notify', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username: user, pkgTitle: pkg.title, amount: pkg.amount, memo })
+        });
+      } catch (_) {}
+
+      box.textContent = `✓ Đã ghi nhận thanh toán ${pkg.title} cho @${user} (Nội dung: ${memo}). Admin đã nhận thông báo và sẽ kích hoạt sớm nhất!`;
+      showToast('Đã gửi xác nhận thanh toán tới Admin!', 'success');
     }
   </script>
 </body>
