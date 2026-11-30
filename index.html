@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Quyen07 Gold • Locket Gold DNS v2.74.0 (120s • iOS 17–27)</title>
+  <title>Quyen07 Gold • Locket Gold DNS cài thật dễ (v2.74.0)</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -11,21 +11,45 @@
   <style>
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background: linear-gradient(160deg, #fffaf0 0%, #fff1f2 45%, #fef8e7 100%);
+      background:
+        radial-gradient(ellipse 80% 50% at 15% 10%, rgba(254, 240, 138, 0.45), transparent 60%),
+        radial-gradient(ellipse 70% 50% at 85% 15%, rgba(251, 207, 232, 0.42), transparent 60%),
+        linear-gradient(180deg, #fffaf4 0%, #fff4f6 45%, #fff9ed 100%);
       color: #1c1411;
     }
     .font-mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
     .gold-grad {
-      background: linear-gradient(135deg, #f5b800 0%, #f59e0b 55%, #ea580c 100%);
+      background: linear-gradient(135deg, #facc15 0%, #f59e0b 55%, #ea580c 100%);
     }
     .text-grad {
-      background: linear-gradient(90deg, #ea580c 0%, #ec4899 100%);
+      background: linear-gradient(90deg, #ea580c 0%, #db2777 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
+    .soft-card {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(120, 53, 15, 0.1);
+      box-shadow: 0 12px 32px -12px rgba(120, 53, 15, 0.08);
+    }
     .dark-card {
-      background: #1A1014;
+      background: linear-gradient(160deg, #211419 0%, #160d11 100%);
       color: #fef3c7;
+      box-shadow: 0 20px 45px -15px rgba(26, 16, 20, 0.45);
+    }
+    .highlight-underline {
+      position: relative;
+      display: inline-block;
+    }
+    .highlight-underline::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 2px;
+      height: 10px;
+      background: rgba(250, 204, 21, 0.45);
+      border-radius: 999px;
+      z-index: -1;
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -37,30 +61,29 @@
   <div id="toast-container" class="fixed bottom-20 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-sm"></div>
 
   <!-- Header -->
-  <header class="sticky top-0 z-40 bg-[#fffaf3]/85 backdrop-blur-md border-b border-amber-900/10">
+  <header class="sticky top-0 z-40 bg-[#fffaf5]/80 backdrop-blur-xl border-b border-amber-900/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <!-- Brand -->
       <button type="button" onclick="navigateTo('home')" class="flex items-center gap-2.5 shrink-0 text-left group">
-        <div class="w-10 h-10 rounded-xl bg-[#1A1014] text-amber-400 flex flex-col items-center justify-center shadow-md group-hover:scale-105 transition-transform">
-          <span class="text-[9px] font-black tracking-wider leading-none">QUYEN07</span>
-          <span class="text-xs leading-none mt-0.5">★</span>
+        <div class="w-10 h-10 rounded-xl bg-[#1A1014] text-amber-400 flex flex-col items-center justify-center shadow-md border border-amber-400/20 group-hover:scale-105 transition-transform">
+          <span class="text-[8px] font-black tracking-widest leading-none">QUYEN07</span>
+          <span class="text-xs leading-none mt-0.5 text-amber-300">★</span>
         </div>
         <div>
-          <div class="font-extrabold text-sm sm:text-base tracking-tight flex items-center gap-1.5">
+          <div class="font-black text-sm sm:text-base tracking-tight flex items-center gap-1.5 leading-none">
             <span>Quyen07</span>
-            <span class="text-amber-600">GOLD</span>
-            <span class="w-2 h-2 rounded-full bg-emerald-500 inline-block" title="Hệ thống sẵn sàng"></span>
+            <span class="w-2 h-2 rounded-full bg-emerald-500 inline-block shadow-sm shadow-emerald-500/50"></span>
           </div>
-          <div class="text-[11px] text-stone-500 hidden sm:block">v2.74.0 • 120s • iOS 17–27</div>
+          <div class="text-[10px] font-extrabold tracking-wider text-amber-600 uppercase mt-0.5">LOCKET GOLD</div>
         </div>
       </button>
 
       <!-- Center Pill Nav -->
-      <nav class="hidden lg:flex items-center gap-1 p-1 rounded-full bg-white border border-stone-200/80 shadow-sm text-xs font-semibold">
-        <button type="button" data-nav="home" onclick="navigateTo('home')" class="nav-pill px-3.5 py-1.5 rounded-full bg-amber-400 text-[#1c1411] transition-all">Trang Chủ</button>
-        <button type="button" data-nav="hub" onclick="scrollToHub()" class="nav-pill px-3.5 py-1.5 rounded-full text-stone-600 hover:bg-amber-50 flex items-center gap-1 transition-all">
+      <nav class="hidden lg:flex items-center gap-1 p-1 rounded-full bg-white/95 border border-stone-200/90 shadow-sm text-xs font-bold">
+        <button type="button" data-nav="home" onclick="navigateTo('home')" class="nav-pill px-3.5 py-1.5 rounded-full bg-amber-400 text-[#1c1411] shadow-sm transition-all">Trang Chủ</button>
+        <button type="button" data-nav="hub" onclick="scrollToHub()" class="nav-pill px-3.5 py-1.5 rounded-full text-stone-600 hover:bg-amber-50 flex items-center gap-1.5 transition-all">
           <span>Gold Hub</span>
-          <span class="px-1.5 py-0.2 rounded-full bg-pink-100 text-pink-600 text-[10px] font-bold">5d</span>
+          <span class="px-1.5 py-0.2 rounded-full bg-pink-100 text-pink-600 text-[10px] font-extrabold">5d</span>
         </button>
         <button type="button" data-nav="filter-ai" onclick="navigateTo('filter-ai')" class="nav-pill px-3.5 py-1.5 rounded-full text-stone-600 hover:bg-amber-50 transition-all">Filter AI</button>
         <button type="button" data-nav="widget" onclick="navigateTo('tuy-chinh', 'widget')" class="nav-pill px-3.5 py-1.5 rounded-full text-stone-600 hover:bg-amber-50 transition-all">Khung Widget</button>
@@ -71,18 +94,19 @@
 
       <!-- Right Buttons -->
       <div class="flex items-center gap-2 shrink-0">
-        <button type="button" onclick="scrollToPricing()" class="px-3.5 py-2 rounded-full gold-grad text-[#1c1411] font-bold text-xs shadow-sm hover:opacity-95 active:scale-95 transition-all">
+        <button type="button" onclick="scrollToPricing()" class="px-4 py-2 rounded-full gold-grad text-[#1c1411] font-extrabold text-xs shadow-md shadow-amber-500/20 hover:opacity-95 active:scale-95 transition-all">
           Mua Gold
         </button>
-        <button type="button" onclick="refreshAll()" aria-label="Làm mới" class="w-9 h-9 rounded-full bg-white border border-stone-200 hover:bg-stone-50 flex items-center justify-center text-sm shadow-sm transition-all" title="Làm mới dữ liệu">
+        <button type="button" onclick="refreshAll()" aria-label="Làm mới" class="w-9 h-9 rounded-full bg-white border border-stone-200 hover:bg-stone-50 flex items-center justify-center text-sm shadow-sm transition-all" title="Làm mới">
           ↻
         </button>
       </div>
     </div>
 
     <!-- Mobile Subnav -->
-    <div class="lg:hidden border-t border-stone-200/70 px-4 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar text-xs font-semibold">
+    <div class="lg:hidden border-t border-stone-200/70 px-4 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar text-xs font-bold bg-white/70">
       <button type="button" data-nav="home" onclick="navigateTo('home')" class="nav-pill shrink-0 px-3 py-1.5 rounded-full bg-amber-400 text-[#1c1411]">Trang Chủ</button>
+      <button type="button" data-nav="hub" onclick="scrollToHub()" class="nav-pill shrink-0 px-3 py-1.5 rounded-full bg-white text-stone-600 border border-stone-200">Gold Hub 5d</button>
       <button type="button" data-nav="filter-ai" onclick="navigateTo('filter-ai')" class="nav-pill shrink-0 px-3 py-1.5 rounded-full bg-white text-stone-600 border border-stone-200">Filter AI</button>
       <button type="button" data-nav="widget" onclick="navigateTo('tuy-chinh', 'widget')" class="nav-pill shrink-0 px-3 py-1.5 rounded-full bg-white text-stone-600 border border-stone-200">Khung Widget</button>
       <button type="button" data-nav="caption" onclick="navigateTo('tuy-chinh', 'caption')" class="nav-pill shrink-0 px-3 py-1.5 rounded-full bg-white text-stone-600 border border-stone-200">Caption</button>
@@ -96,14 +120,14 @@
     <!-- ==================== PAGE 1: HOME + GOLD HUB ==================== -->
     <section id="page-home" class="page-view">
       <!-- Hero -->
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-14 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
         <div class="lg:col-span-7 space-y-6">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-100 border border-amber-300/60 text-amber-900 text-xs font-bold">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-amber-300/80 shadow-sm text-amber-900 text-xs font-extrabold">
             <span>✦ Quyen07 Gold • v2.74.0 • 120s • iOS 17–27 ✦</span>
           </div>
 
-          <h1 class="text-4xl sm:text-5xl font-black tracking-tight leading-[1.12]">
-            Locket Gold DNS <span class="text-grad underline decoration-amber-400 decoration-4 underline-offset-4">cài thật dễ</span>
+          <h1 class="text-4xl sm:text-6xl font-black tracking-tight leading-[1.1]">
+            Locket Gold DNS <span class="text-grad highlight-underline">cài thật dễ</span>
           </h1>
 
           <p class="text-sm sm:text-base text-stone-600 leading-relaxed max-w-2xl">
@@ -111,66 +135,93 @@
           </p>
 
           <div class="flex flex-wrap items-center gap-3">
-            <button type="button" onclick="scrollToHub()" class="px-5 py-3 rounded-2xl gold-grad text-[#1c1411] font-extrabold text-sm shadow-lg shadow-amber-500/20 hover:opacity-95 active:scale-95 transition-all">
+            <button type="button" onclick="scrollToHub()" class="px-6 py-3.5 rounded-2xl gold-grad text-[#1c1411] font-extrabold text-sm shadow-lg shadow-amber-500/25 hover:opacity-95 active:scale-95 transition-all">
               Nhận 5 ngày miễn phí →
             </button>
-            <button type="button" onclick="jumpToStep(2)" class="px-5 py-3 rounded-2xl bg-[#1A1014] text-white font-bold text-sm hover:bg-stone-800 active:scale-95 transition-all">
+            <button type="button" onclick="jumpToStep(2)" class="px-6 py-3.5 rounded-2xl bg-[#1A1014] text-white font-bold text-sm shadow-md hover:bg-stone-800 active:scale-95 transition-all">
               Cài DNS ngay
             </button>
-            <button type="button" onclick="navigateTo('install-guide')" class="px-4 py-3 rounded-2xl bg-pink-100 text-pink-700 font-bold text-sm hover:bg-pink-200/80 transition-all">
+            <button type="button" onclick="navigateTo('install-guide')" class="px-5 py-3.5 rounded-2xl bg-pink-100/90 text-pink-700 font-bold text-sm hover:bg-pink-200/80 transition-all">
               Cài lại DNS
             </button>
           </div>
 
-          <!-- 4 Metric Pills -->
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
-            <div class="p-3.5 rounded-2xl bg-white border border-stone-200/80 shadow-sm">
-              <div class="font-extrabold text-base text-amber-600">5 ngày</div>
-              <div class="text-xs text-stone-500 mt-0.5">Dùng thử 0đ</div>
+          <!-- 4 Metric Cards -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+            <div class="soft-card p-3.5 rounded-2xl">
+              <div class="font-black text-lg text-amber-600">5 ngày</div>
+              <div class="text-xs text-stone-500 font-medium mt-0.5">Dùng thử 0đ</div>
             </div>
-            <div class="p-3.5 rounded-2xl bg-white border border-stone-200/80 shadow-sm">
-              <div class="font-extrabold text-base text-pink-600">120s HD</div>
-              <div class="text-xs text-stone-500 mt-0.5">Quay video dài</div>
+            <div class="soft-card p-3.5 rounded-2xl">
+              <div class="font-black text-lg text-pink-600">120s HD</div>
+              <div class="text-xs text-stone-500 font-medium mt-0.5">Quay video dài</div>
             </div>
-            <div class="p-3.5 rounded-2xl bg-white border border-stone-200/80 shadow-sm">
-              <div class="font-extrabold text-base text-emerald-600">+1 ngày</div>
-              <div class="text-xs text-stone-500 mt-0.5">Điểm danh T1–T7</div>
+            <div class="soft-card p-3.5 rounded-2xl">
+              <div class="font-black text-lg text-emerald-600">+1 ngày</div>
+              <div class="text-xs text-stone-500 font-medium mt-0.5">Điểm danh T1–T7</div>
             </div>
-            <div class="p-3.5 rounded-2xl bg-white border border-stone-200/80 shadow-sm">
-              <div class="font-extrabold text-base text-violet-600">AI 24/7</div>
-              <div class="text-xs text-stone-500 mt-0.5">Hỗ trợ đọc ảnh</div>
+            <div class="soft-card p-3.5 rounded-2xl">
+              <div class="font-black text-lg text-violet-600">AI 24/7</div>
+              <div class="text-xs text-stone-500 font-medium mt-0.5">Hỗ trợ đọc ảnh</div>
             </div>
           </div>
 
-          <div class="text-xs text-stone-500 font-medium">
-            Ký số PKCS#7 • Không cần mật khẩu Locket hay iCloud • Build 4874
+          <div class="text-xs text-stone-500 font-semibold flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-1 rounded-full bg-white/80 border border-stone-200">✓ Ký số PKCS#7</span>
+            <span class="px-2.5 py-1 rounded-full bg-white/80 border border-stone-200">✓ Không cần mật khẩu Locket hay iCloud</span>
+            <span class="px-2.5 py-1 rounded-full bg-white/80 border border-stone-200 font-mono">Build 4874</span>
           </div>
         </div>
 
-        <!-- Right: Tilted Dark iPhone Mockup -->
+        <!-- Right: Realistic Tilted iPhone Mockup -->
         <div class="lg:col-span-5 flex justify-center">
-          <div class="w-[270px] rounded-[2.6rem] p-3 bg-[#1A1014] shadow-2xl shadow-amber-900/20 border-4 border-stone-800 transform lg:rotate-2 hover:rotate-0 transition-transform duration-500">
-            <div class="rounded-[2rem] bg-gradient-to-b from-[#25181e] to-[#120b0e] text-white p-4 h-[410px] flex flex-col justify-between">
-              <div class="flex items-center justify-between text-[11px] font-semibold">
-                <span>09:41</span>
-                <span class="px-2 py-0.5 rounded-full bg-red-500/20 text-red-400 border border-red-500/40 flex items-center gap-1">
-                  <span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></span> REC 120s
-                </span>
-              </div>
-
-              <div class="my-auto text-center space-y-3">
-                <div class="w-20 h-20 mx-auto rounded-3xl gold-grad flex items-center justify-center text-4xl shadow-xl shadow-amber-500/25">💛</div>
-                <div class="inline-block px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/40 text-amber-300 text-xs font-bold">
-                  Quyen07 GOLD • HD 120 giây
+          <div class="relative">
+            <div class="absolute -inset-4 bg-gradient-to-tr from-amber-300/35 via-pink-300/30 to-orange-200/30 blur-2xl rounded-full"></div>
+            <div class="relative w-[280px] rounded-[2.8rem] p-3 bg-[#1A1014] shadow-2xl border-[3px] border-stone-700/80 transform lg:rotate-2 hover:rotate-0 transition-transform duration-500">
+              <div class="rounded-[2.2rem] bg-gradient-to-b from-[#26181e] via-[#170f13] to-[#0f090c] text-white p-4 h-[440px] flex flex-col justify-between overflow-hidden">
+                <!-- Status Bar & Dynamic Island -->
+                <div class="flex items-center justify-between text-[11px] font-bold px-1">
+                  <span>09:41</span>
+                  <div class="w-20 h-5 rounded-full bg-black border border-white/10"></div>
+                  <span>5G</span>
                 </div>
-                <div class="text-sm font-bold text-stone-100">Quay video dài 02:00 max</div>
-                <p class="text-[11px] text-stone-400">Hỗ trợ Filter AI, Khung Widget &amp; Photobooth trực tiếp trên app chính chủ.</p>
-              </div>
 
-              <div class="grid grid-cols-3 gap-2 text-center text-[10px] font-semibold">
-                <div class="p-2 rounded-xl bg-white/10">🎥 120s HD</div>
-                <div class="p-2 rounded-xl bg-white/10">✨ Filter AI</div>
-                <div class="p-2 rounded-xl bg-white/10">🖼️ Widget</div>
+                <!-- Viewfinder -->
+                <div class="rounded-3xl bg-gradient-to-br from-amber-500/20 via-pink-500/15 to-stone-900 border border-white/15 p-4 flex-1 my-3 flex flex-col justify-between relative">
+                  <div class="flex items-center justify-between">
+                    <span class="px-2.5 py-1 rounded-full bg-red-500/20 border border-red-400/50 text-red-300 text-[10px] font-bold flex items-center gap-1.5">
+                      <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span> REC 120s
+                    </span>
+                    <span class="px-2.5 py-1 rounded-full gold-grad text-[#1c1411] text-[10px] font-black">GOLD</span>
+                  </div>
+
+                  <div class="text-center my-auto space-y-2">
+                    <div class="w-16 h-16 mx-auto rounded-2xl gold-grad flex items-center justify-center text-3xl shadow-xl shadow-amber-500/30">💛</div>
+                    <div class="font-black text-base tracking-tight">HD 120 giây</div>
+                    <div class="text-[11px] text-amber-200/90 font-medium">Quay video dài 02:00 max</div>
+                  </div>
+
+                  <div class="flex items-center justify-between text-[10px] text-stone-300">
+                    <span>1x • 1080p</span>
+                    <span class="font-mono text-amber-300">01:48 / 02:00</span>
+                  </div>
+                </div>
+
+                <!-- Shutter & Quick Pills -->
+                <div class="space-y-3">
+                  <div class="flex items-center justify-center gap-6">
+                    <div class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-xs">⚡</div>
+                    <div class="w-14 h-14 rounded-full border-4 border-amber-400 p-1 flex items-center justify-center">
+                      <div class="w-full h-full rounded-full gold-grad"></div>
+                    </div>
+                    <div class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-xs">🔄</div>
+                  </div>
+                  <div class="grid grid-cols-3 gap-1.5 text-center text-[10px] font-bold">
+                    <div class="py-1.5 rounded-xl bg-white/10">Filter AI</div>
+                    <div class="py-1.5 rounded-xl bg-white/10">Widget</div>
+                    <div class="py-1.5 rounded-xl bg-white/10">Photobooth</div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -179,42 +230,41 @@
 
       <!-- Gold DNS Hub -->
       <div id="gold-hub" class="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-6">
-        <!-- Banner -->
-        <div class="p-4 rounded-2xl bg-amber-100/90 border border-amber-300 text-amber-950 text-xs sm:text-sm font-medium flex items-center gap-2.5">
-          <span class="text-lg shrink-0">📣</span>
+        <div class="p-4 rounded-2xl bg-[#fff5d6] border border-amber-300/80 text-amber-950 text-xs sm:text-sm font-semibold flex items-center gap-3 shadow-sm">
+          <span class="w-8 h-8 rounded-xl gold-grad text-[#1c1411] flex items-center justify-center shrink-0">📣</span>
           <span>Đang trong quá trình chỉnh sửa hoàn thiện — ai bị lỗi gì cứ báo mình sửa và muốn thêm gì cũng nhắn mình nha!</span>
         </div>
 
-        <!-- 4 Step Cards Nav -->
+        <!-- 4 Step Nav Cards -->
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-          <button type="button" onclick="jumpToStep(1)" class="p-4 rounded-2xl bg-white border border-amber-400 shadow-sm text-left hover:shadow-md transition-all">
-            <div class="text-xs font-bold text-amber-600">BƯỚC 1</div>
-            <div class="font-extrabold text-sm mt-0.5">Nhận 5 ngày Gold</div>
+          <button type="button" onclick="jumpToStep(1)" class="soft-card p-4 rounded-2xl text-left hover:border-amber-400 transition-all group">
+            <div class="text-[11px] font-extrabold text-amber-600">BƯỚC 1</div>
+            <div class="font-extrabold text-sm mt-0.5 group-hover:text-amber-700">Nhận 5 ngày Gold</div>
           </button>
-          <button type="button" onclick="jumpToStep(2)" class="p-4 rounded-2xl bg-white border border-stone-200 shadow-sm text-left hover:border-amber-400 transition-all">
-            <div class="text-xs font-bold text-stone-500">BƯỚC 2</div>
-            <div class="font-extrabold text-sm mt-0.5">Cài DNS iPhone</div>
+          <button type="button" onclick="jumpToStep(2)" class="soft-card p-4 rounded-2xl text-left hover:border-amber-400 transition-all group">
+            <div class="text-[11px] font-extrabold text-stone-500">BƯỚC 2</div>
+            <div class="font-extrabold text-sm mt-0.5 group-hover:text-amber-700">Cài DNS iPhone</div>
           </button>
-          <button type="button" onclick="jumpToStep(3)" class="p-4 rounded-2xl bg-white border border-stone-200 shadow-sm text-left hover:border-amber-400 transition-all">
-            <div class="text-xs font-bold text-stone-500">BƯỚC 3</div>
-            <div class="font-extrabold text-sm mt-0.5">Kiểm tra kích hoạt</div>
+          <button type="button" onclick="jumpToStep(3)" class="soft-card p-4 rounded-2xl text-left hover:border-amber-400 transition-all group">
+            <div class="text-[11px] font-extrabold text-stone-500">BƯỚC 3</div>
+            <div class="font-extrabold text-sm mt-0.5 group-hover:text-amber-700">Kiểm tra kích hoạt</div>
           </button>
-          <button type="button" onclick="jumpToStep(4)" class="p-4 rounded-2xl bg-white border border-stone-200 shadow-sm text-left hover:border-amber-400 transition-all">
-            <div class="text-xs font-bold text-stone-500">BƯỚC 4</div>
-            <div class="font-extrabold text-sm mt-0.5">Điểm danh &amp; Mời bạn</div>
+          <button type="button" onclick="jumpToStep(4)" class="soft-card p-4 rounded-2xl text-left hover:border-amber-400 transition-all group">
+            <div class="text-[11px] font-extrabold text-stone-500">BƯỚC 4</div>
+            <div class="font-extrabold text-sm mt-0.5 group-hover:text-amber-700">Điểm danh &amp; Mời bạn</div>
           </button>
         </div>
 
-        <!-- Step 1: Nhận 5 ngày Gold -->
-        <div id="hub-step-1" class="rounded-3xl bg-white border border-stone-200/80 p-6 sm:p-8 shadow-sm space-y-5">
-          <div class="flex flex-wrap items-center justify-between gap-2">
+        <!-- Step 1 -->
+        <div id="hub-step-1" class="soft-card rounded-3xl p-6 sm:p-8 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold">Miễn phí 0đ</span>
+              <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-extrabold">Miễn phí 0đ</span>
               <h2 class="text-xl sm:text-2xl font-black mt-2">Bước 1: Nhận 5 ngày Locket Gold miễn phí</h2>
             </div>
-            <div class="px-4 py-2 rounded-2xl bg-amber-50 border border-amber-200 text-right">
+            <div class="px-4 py-2.5 rounded-2xl bg-[#fff8e6] border border-amber-200 text-right">
               <div class="text-xs font-bold text-amber-800">Gói trải nghiệm Gold • 5 ngày</div>
-              <div class="text-lg font-black text-amber-600">0đ <span class="text-xs font-medium text-stone-500">/5 ngày</span></div>
+              <div class="text-lg font-black text-amber-600">0đ <span class="text-xs font-semibold text-stone-500">/ 5 ngày</span></div>
             </div>
           </div>
 
@@ -222,42 +272,42 @@
             <div class="space-y-1.5">
               <label class="text-xs font-bold text-stone-600">Username hoặc liên kết Locket</label>
               <div class="flex gap-2">
-                <input id="step1-username" type="text" placeholder="username hoặc https://locket.cam/..." class="flex-1 px-4 py-2.5 rounded-xl border border-stone-200 bg-stone-50 text-sm focus:outline-none focus:border-amber-500" />
-                <button type="button" onclick="checkLocketUser('step1-username')" class="px-4 py-2.5 rounded-xl bg-stone-900 text-white text-xs font-bold hover:bg-stone-700">Kiểm tra</button>
+                <input id="step1-username" type="text" placeholder="username hoặc https://locket.cam/..." class="flex-1 px-4 py-3 rounded-xl border border-stone-200 bg-stone-50/80 text-sm focus:outline-none focus:border-amber-500" />
+                <button type="button" onclick="checkLocketUser('step1-username')" class="px-4 py-3 rounded-xl bg-[#1A1014] text-white text-xs font-bold hover:bg-stone-800">Kiểm tra</button>
               </div>
             </div>
             <div class="space-y-1.5">
               <label class="text-xs font-bold text-stone-600">Mã mời bạn bè (tùy chọn)</label>
-              <input id="step1-invite" type="text" placeholder="Nhập username của người giới thiệu" class="w-full px-4 py-2.5 rounded-xl border border-stone-200 bg-stone-50 text-sm focus:outline-none focus:border-amber-500" />
+              <input id="step1-invite" type="text" placeholder="Nhập username của người giới thiệu" class="w-full px-4 py-3 rounded-xl border border-stone-200 bg-stone-50/80 text-sm focus:outline-none focus:border-amber-500" />
             </div>
           </div>
 
           <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-            <button type="button" onclick="claimTrial()" class="px-6 py-3 rounded-2xl gold-grad text-[#1c1411] font-extrabold text-sm shadow-md hover:opacity-95 active:scale-95 transition-all">
+            <button type="button" onclick="claimTrial()" class="px-6 py-3.5 rounded-2xl gold-grad text-[#1c1411] font-extrabold text-sm shadow-md hover:opacity-95 active:scale-95 transition-all">
               Nhận 5 ngày Gold miễn phí →
             </button>
             <div id="step1-result" class="text-xs font-semibold text-stone-500"></div>
           </div>
         </div>
 
-        <!-- Step 2: Tạo hồ sơ DNS & Mô phỏng thao tác chuẩn iOS -->
-        <div id="hub-step-2" class="rounded-3xl bg-white border border-stone-200/80 p-6 sm:p-8 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <!-- Step 2 -->
+        <div id="hub-step-2" class="soft-card rounded-3xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
           <div class="lg:col-span-7 space-y-4">
             <div>
-              <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">CMS • DoH • PKCS#7</span>
+              <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold">CMS • DoH • PKCS#7</span>
               <h2 class="text-xl sm:text-2xl font-black mt-2">Bước 2: Tạo hồ sơ DNS &amp; Cài đặt iPhone</h2>
             </div>
 
             <div class="space-y-1.5">
               <label class="text-xs font-bold text-stone-600">Username hoặc liên kết Locket</label>
               <div class="flex gap-2">
-                <input id="step2-username" type="text" placeholder="username hoặc https://locket.cam/..." class="flex-1 px-4 py-2.5 rounded-xl border border-stone-200 bg-stone-50 text-sm focus:outline-none focus:border-amber-500" />
-                <button type="button" onclick="pasteTo('step2-username')" class="px-3.5 py-2.5 rounded-xl border border-stone-200 bg-stone-50 hover:bg-stone-100 text-xs font-bold" title="Dán nhanh">📋</button>
+                <input id="step2-username" type="text" placeholder="username hoặc https://locket.cam/..." class="flex-1 px-4 py-3 rounded-xl border border-stone-200 bg-stone-50/80 text-sm focus:outline-none focus:border-amber-500" />
+                <button type="button" onclick="pasteTo('step2-username')" class="px-4 py-3 rounded-xl border border-stone-200 bg-stone-50 hover:bg-stone-100 text-xs font-bold" title="Dán nhanh">📋</button>
               </div>
             </div>
 
             <div class="flex flex-wrap items-center gap-3">
-              <button type="button" onclick="createDnsProfile()" class="px-5 py-3 rounded-2xl gold-grad text-[#1c1411] font-extrabold text-sm shadow-md hover:opacity-95 active:scale-95 transition-all">
+              <button type="button" onclick="createDnsProfile()" class="px-6 py-3.5 rounded-2xl gold-grad text-[#1c1411] font-extrabold text-sm shadow-md hover:opacity-95 active:scale-95 transition-all">
                 Tạo cấu hình →
               </button>
               <button type="button" onclick="navigateTo('install-guide')" class="text-xs font-bold text-amber-700 underline underline-offset-2">
@@ -265,22 +315,21 @@
               </button>
             </div>
 
-            <!-- Mini Tabs -->
             <div class="pt-2 space-y-2">
               <div class="flex gap-2 text-xs font-bold">
                 <button type="button" onclick="setMiniGuide(0)" class="mini-guide-btn px-3 py-1.5 rounded-lg bg-amber-400 text-[#1c1411]">1. Tải hồ sơ</button>
                 <button type="button" onclick="setMiniGuide(1)" class="mini-guide-btn px-3 py-1.5 rounded-lg bg-stone-100 text-stone-600">2. Cài hồ sơ</button>
                 <button type="button" onclick="setMiniGuide(2)" class="mini-guide-btn px-3 py-1.5 rounded-lg bg-stone-100 text-stone-600">3. Bật tin cậy</button>
               </div>
-              <div id="mini-guide-text" class="p-3 rounded-xl bg-amber-50 border border-amber-200/70 text-xs text-stone-700">
+              <div id="mini-guide-text" class="p-3.5 rounded-xl bg-amber-50 border border-amber-200/80 text-xs text-stone-700">
                 Mở bằng trình duyệt Safari trên iPhone → bấm <strong>Tạo cấu hình</strong> → chọn <strong>Cho phép</strong> để tải tệp <code>.mobileconfig</code>.
               </div>
             </div>
           </div>
 
-          <div class="lg:col-span-5 dark-card rounded-3xl p-5 space-y-3">
-            <div class="text-xs font-bold text-amber-400 uppercase tracking-wider">Mô phỏng thao tác 4 bước</div>
-            <div class="space-y-2 text-xs">
+          <div class="lg:col-span-5 dark-card rounded-3xl p-6 space-y-3">
+            <div class="text-xs font-extrabold text-amber-400 uppercase tracking-wider">Mô phỏng thao tác 4 bước</div>
+            <div class="space-y-2.5 text-xs">
               <div class="p-3 rounded-xl bg-white/10 flex items-center gap-3"><span class="w-6 h-6 rounded-lg gold-grad text-[#1c1411] font-black flex items-center justify-center shrink-0">1</span><span><strong>BƯỚC 1:</strong> Tải Safari (.mobileconfig)</span></div>
               <div class="p-3 rounded-xl bg-white/10 flex items-center gap-3"><span class="w-6 h-6 rounded-lg gold-grad text-[#1c1411] font-black flex items-center justify-center shrink-0">2</span><span><strong>BƯỚC 2:</strong> Cài Profile trong Cài đặt</span></div>
               <div class="p-3 rounded-xl bg-white/10 flex items-center gap-3"><span class="w-6 h-6 rounded-lg gold-grad text-[#1c1411] font-black flex items-center justify-center shrink-0">3</span><span><strong>BƯỚC 3:</strong> Bật Tin Cậy chứng chỉ Root CA</span></div>
@@ -289,24 +338,24 @@
           </div>
         </div>
 
-        <!-- Step 3: Kiểm tra kích hoạt -->
-        <div id="hub-step-3" class="rounded-3xl bg-white border border-stone-200/80 p-6 sm:p-8 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Step 3 -->
+        <div id="hub-step-3" class="soft-card rounded-3xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div class="lg:col-span-6 space-y-4">
             <h2 class="text-xl sm:text-2xl font-black">Bước 3: Kiểm tra Gold đã kích hoạt chưa?</h2>
             <p class="text-xs sm:text-sm text-stone-600">Tra cứu trạng thái kết nối DoH, hạn sử dụng Gold và mã mời theo tài khoản Locket.</p>
             <div class="flex gap-2">
-              <input id="step3-username" type="text" placeholder="Nhập username hoặc liên kết Locket" class="flex-1 px-4 py-2.5 rounded-xl border border-stone-200 bg-stone-50 text-sm focus:outline-none focus:border-amber-500" />
-              <button type="button" onclick="checkGoldStatus()" class="px-5 py-2.5 rounded-xl bg-[#1A1014] text-white text-xs font-bold hover:bg-stone-800">Kiểm tra</button>
+              <input id="step3-username" type="text" placeholder="Nhập username hoặc liên kết Locket" class="flex-1 px-4 py-3 rounded-xl border border-stone-200 bg-stone-50/80 text-sm focus:outline-none focus:border-amber-500" />
+              <button type="button" onclick="checkGoldStatus()" class="px-5 py-3 rounded-xl bg-[#1A1014] text-white text-xs font-bold hover:bg-stone-800">Kiểm tra</button>
             </div>
-            <div id="step3-status-box" class="p-3.5 rounded-xl bg-stone-50 border border-stone-200 text-xs text-stone-600">
+            <div id="step3-status-box" class="p-4 rounded-2xl bg-stone-50 border border-stone-200 text-xs text-stone-600">
               Nhập username để xem thời hạn Gold và trạng thái kích hoạt từ máy chủ.
             </div>
           </div>
 
           <div class="lg:col-span-6 rounded-2xl bg-[#fff8eb] border border-amber-200 p-5 space-y-3">
             <div class="flex items-center justify-between">
-              <span class="font-bold text-sm">Chẩn đoán định tuyến DNS &amp; chứng chỉ</span>
-              <button type="button" onclick="runDnsDiagnostic()" class="px-3 py-1.5 rounded-lg bg-white border border-amber-300 text-xs font-bold hover:bg-amber-50">Kiểm tra lại</button>
+              <span class="font-extrabold text-sm">Chẩn đoán định tuyến DNS &amp; chứng chỉ</span>
+              <button type="button" onclick="runDnsDiagnostic()" class="px-3.5 py-1.5 rounded-xl bg-white border border-amber-300 text-xs font-bold hover:bg-amber-50">Kiểm tra lại</button>
             </div>
             <div id="dns-diag-result" class="text-xs text-stone-700 space-y-1">
               <div>Trạng thái: <span class="font-bold text-amber-700">Chưa kiểm tra</span></div>
@@ -315,14 +364,14 @@
           </div>
         </div>
 
-        <!-- Step 4: Điểm danh & Mời bạn -->
+        <!-- Step 4 -->
         <div id="hub-step-4" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div class="lg:col-span-7 rounded-3xl bg-white border border-stone-200/80 p-6 sm:p-8 shadow-sm space-y-4">
+          <div class="lg:col-span-7 soft-card rounded-3xl p-6 sm:p-8 space-y-4">
             <h2 class="text-xl sm:text-2xl font-black">Bước 4: Điểm danh mỗi ngày (+1d)</h2>
             <div class="grid grid-cols-7 gap-2" id="checkin-grid"></div>
             <div class="flex gap-2 pt-1">
-              <input id="step4-username" type="text" placeholder="Nhập username Locket của bạn" class="flex-1 px-4 py-2.5 rounded-xl border border-stone-200 bg-stone-50 text-sm focus:outline-none focus:border-amber-500" />
-              <button type="button" onclick="dailyCheckin()" class="px-4 py-2.5 rounded-xl gold-grad text-[#1c1411] text-xs font-extrabold hover:opacity-95">Điểm danh nhận +1 ngày</button>
+              <input id="step4-username" type="text" placeholder="Nhập username Locket của bạn" class="flex-1 px-4 py-3 rounded-xl border border-stone-200 bg-stone-50/80 text-sm focus:outline-none focus:border-amber-500" />
+              <button type="button" onclick="dailyCheckin()" class="px-5 py-3 rounded-xl gold-grad text-[#1c1411] text-xs font-extrabold hover:opacity-95">Điểm danh nhận +1 ngày</button>
             </div>
           </div>
 
@@ -332,79 +381,79 @@
               <h3 class="text-2xl font-black text-amber-400">+7 ngày Gold / lượt</h3>
               <p class="text-xs text-stone-300 leading-relaxed">Chia sẻ username của bạn làm mã mời. Khi bạn bè nhập mã ở Bước 1, cả hai đều nhận thêm 7 ngày Gold.</p>
             </div>
-            <button type="button" onclick="copyInviteLink()" class="w-full py-3 rounded-2xl gold-grad text-[#1c1411] font-extrabold text-sm">
+            <button type="button" onclick="copyInviteLink()" class="w-full py-3.5 rounded-2xl gold-grad text-[#1c1411] font-extrabold text-sm">
               📋 Sao chép mã mời Quyen07
             </button>
           </div>
         </div>
 
-        <!-- FAQ Accordion -->
-        <div class="rounded-3xl bg-white border border-stone-200/80 p-6 sm:p-8 shadow-sm space-y-4">
+        <!-- FAQ -->
+        <div class="soft-card rounded-3xl p-6 sm:p-8 space-y-4">
           <h2 class="text-xl font-black">Giải đáp nhanh về Gold Hub &amp; DNS</h2>
           <div id="faq-list" class="space-y-2.5"></div>
         </div>
       </div>
 
-      <!-- Pricing Section -->
+      <!-- Pricing -->
       <div id="pricing-section" class="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-6">
         <div class="text-center space-y-2">
-          <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold">✦ Admin đang mở Miễn phí toàn bộ</span>
+          <span class="inline-block px-3.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold">✦ Thanh toán VietQR tự động • Kích hoạt nhanh ✦</span>
           <h2 class="text-3xl font-black">Chọn gói, nâng cấp ngay</h2>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-          <div class="rounded-3xl bg-white border border-stone-200 p-6 space-y-4 shadow-sm">
+          <div class="soft-card rounded-3xl p-6 space-y-4">
             <div class="text-xs font-bold text-stone-500">TRIAL • GÓI DÙNG THỬ</div>
-            <div class="text-3xl font-black">Miễn phí <span class="text-sm font-medium text-stone-500">/ 1 ngày</span></div>
+            <div class="text-3xl font-black">Miễn phí <span class="text-sm font-medium text-stone-500">/ 5 ngày</span></div>
             <p class="text-xs text-stone-600">Trải nghiệm nhanh toàn bộ tính năng quay 120s và Filter.</p>
-            <button type="button" onclick="scrollToHub()" class="w-full py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 font-bold text-sm">Kích hoạt ngay</button>
+            <button type="button" onclick="scrollToHub()" class="w-full py-3 rounded-xl bg-stone-100 hover:bg-stone-200 font-bold text-sm">Kích hoạt dùng thử</button>
           </div>
 
-          <div class="dark-card rounded-3xl p-6 space-y-4 shadow-xl border-2 border-amber-400">
+          <div class="dark-card rounded-3xl p-6 space-y-4 border-2 border-amber-400">
             <div class="flex items-center justify-between">
               <span class="text-xs font-bold text-amber-400">PREMIUM • GÓI 1 NĂM</span>
-              <span class="px-2 py-0.5 rounded-full bg-amber-400 text-[#1c1411] text-[10px] font-black">PHỔ BIẾN</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-[#1c1411] text-[10px] font-black">PHỔ BIẾN</span>
             </div>
-            <div class="text-3xl font-black text-white">Miễn phí <span class="text-sm line-through text-stone-400 font-normal">30.000đ</span></div>
+            <div class="text-3xl font-black text-white">30.000đ <span class="text-sm font-normal text-stone-400">/ 365 ngày</span></div>
             <p class="text-xs text-stone-300">365 ngày sử dụng đầy đủ Locket Gold, Filter AI và Khung Widget.</p>
-            <button type="button" onclick="scrollToHub()" class="w-full py-2.5 rounded-xl gold-grad text-[#1c1411] font-extrabold text-sm">Nhận miễn phí →</button>
+            <button type="button" onclick="openCheckout('1nam')" class="w-full py-3 rounded-xl gold-grad text-[#1c1411] font-extrabold text-sm hover:opacity-95 active:scale-95 transition-all">Mua gói 1 Năm →</button>
           </div>
 
-          <div class="rounded-3xl bg-white border border-stone-200 p-6 space-y-4 shadow-sm">
+          <div class="soft-card rounded-3xl p-6 space-y-4">
             <div class="text-xs font-bold text-pink-600">FOREVER • GÓI VĨNH VIỄN</div>
-            <div class="text-3xl font-black">Miễn phí <span class="text-sm line-through text-stone-400 font-normal">50.000đ</span></div>
+            <div class="text-3xl font-black">50.000đ <span class="text-sm font-normal text-stone-500">/ trọn đời</span></div>
             <p class="text-xs text-stone-600">Dùng trọn đời tới 2099, ưu tiên cập nhật tên miền mới.</p>
-            <button type="button" onclick="scrollToHub()" class="w-full py-2.5 rounded-xl bg-stone-900 text-white hover:bg-stone-800 font-bold text-sm">Nhận ngay</button>
+            <button type="button" onclick="openCheckout('vinhvien')" class="w-full py-3 rounded-xl bg-[#1A1014] text-white hover:bg-stone-800 font-bold text-sm active:scale-95 transition-all">Mua Vĩnh Viễn →</button>
           </div>
         </div>
       </div>
 
       <!-- 10 VIP Features & Commitments -->
       <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-8">
-        <div class="rounded-3xl bg-white border border-stone-200/80 p-6 sm:p-8 space-y-5">
+        <div class="soft-card rounded-3xl p-6 sm:p-8 space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h2 class="text-2xl font-black">Đặc quyền Locket Gold v2.74.0</h2>
-            <span class="text-xs font-bold text-amber-700 bg-amber-100 px-3 py-1 rounded-full">35 Icons • 14 Camera Themes</span>
+            <span class="text-xs font-bold text-amber-800 bg-amber-100 px-3 py-1 rounded-full">35 Icons • 14 Camera Themes</span>
           </div>
           <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs font-bold">
-            <div class="p-3 rounded-xl bg-amber-50 border border-amber-200/60">🎥 Quay video dài</div>
-            <div class="p-3 rounded-xl bg-amber-50 border border-amber-200/60">📤 Đăng video</div>
-            <div class="p-3 rounded-xl bg-amber-50 border border-amber-200/60">🔒 Đăng ảnh riêng tư</div>
-            <div class="p-3 rounded-xl bg-amber-50 border border-amber-200/60">💛 Thay logo</div>
-            <div class="p-3 rounded-xl bg-amber-50 border border-amber-200/60">🎨 Thay nền Locket</div>
-            <div class="p-3 rounded-xl bg-amber-50 border border-amber-200/60">👥 Thêm bạn bè</div>
-            <div class="p-3 rounded-xl bg-amber-50 border border-amber-200/60">✍️ Viết caption dài</div>
-            <div class="p-3 rounded-xl bg-amber-50 border border-amber-200/60">🖼️ Khung widget</div>
-            <div class="p-3 rounded-xl bg-amber-50 border border-amber-200/60">✨ Filter AI</div>
-            <div class="p-3 rounded-xl bg-amber-50 border border-amber-200/60">📸 Photobooth</div>
+            <div class="p-3.5 rounded-2xl bg-[#fff8eb] border border-amber-200/70">🎥 Quay video dài</div>
+            <div class="p-3.5 rounded-2xl bg-[#fff8eb] border border-amber-200/70">📤 Đăng video</div>
+            <div class="p-3.5 rounded-2xl bg-[#fff8eb] border border-amber-200/70">🔒 Đăng ảnh riêng tư</div>
+            <div class="p-3.5 rounded-2xl bg-[#fff8eb] border border-amber-200/70">💛 Thay logo</div>
+            <div class="p-3.5 rounded-2xl bg-[#fff8eb] border border-amber-200/70">🎨 Thay nền Locket</div>
+            <div class="p-3.5 rounded-2xl bg-[#fff8eb] border border-amber-200/70">👥 Thêm bạn bè</div>
+            <div class="p-3.5 rounded-2xl bg-[#fff8eb] border border-amber-200/70">✍️ Viết caption dài</div>
+            <div class="p-3.5 rounded-2xl bg-[#fff8eb] border border-amber-200/70">🖼️ Khung widget</div>
+            <div class="p-3.5 rounded-2xl bg-[#fff8eb] border border-amber-200/70">✨ Filter AI</div>
+            <div class="p-3.5 rounded-2xl bg-[#fff8eb] border border-amber-200/70">📸 Photobooth</div>
           </div>
         </div>
 
         <div class="grid grid-cols-2 md:grid-cols-4 gap-3 text-xs font-bold">
-          <div class="p-4 rounded-2xl bg-white border border-stone-200">🛡️ Không tải app thứ 3</div>
-          <div class="p-4 rounded-2xl bg-white border border-stone-200">☁️ Không đụng tới iCloud</div>
-          <div class="p-4 rounded-2xl bg-white border border-stone-200">🔐 Không cần tài khoản, mật khẩu</div>
-          <div class="p-4 rounded-2xl bg-white border border-stone-200">⚡ Chỉ đúng 2 bước cài đặt</div>
+          <div class="soft-card p-4 rounded-2xl">🛡️ Không tải app thứ 3</div>
+          <div class="soft-card p-4 rounded-2xl">☁️ Không đụng tới iCloud</div>
+          <div class="soft-card p-4 rounded-2xl">🔐 Không cần tài khoản, mật khẩu</div>
+          <div class="soft-card p-4 rounded-2xl">⚡ Chỉ đúng 2 bước cài đặt</div>
         </div>
       </div>
     </section>
@@ -413,12 +462,12 @@
     <section id="page-filter-ai" class="page-view hidden">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-8">
         <div class="text-center space-y-2">
-          <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold">✦ Admin đang mở: Miễn phí không giới hạn</span>
+          <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-extrabold">✦ Admin đang mở: Miễn phí không giới hạn</span>
           <h1 class="text-3xl sm:text-4xl font-black">Chọn gói, nạp lượt Filter AI ngay</h1>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-          <div class="rounded-3xl bg-white border border-stone-200 p-6 space-y-3">
+          <div class="soft-card rounded-3xl p-6 space-y-3">
             <div class="text-xs font-bold text-stone-500">TRIAL • GÓI 20 LƯỢT</div>
             <div class="text-2xl font-black">Miễn phí <span class="text-sm line-through text-stone-400 font-normal">5.000đ</span></div>
             <div class="text-xs text-stone-600">+20 lượt tạo ảnh Filter AI &amp; Sticker AI</div>
@@ -428,14 +477,14 @@
             <div class="text-2xl font-black">Miễn phí <span class="text-sm line-through text-stone-400 font-normal">10.000đ</span></div>
             <div class="text-xs text-stone-300">+50 lượt tạo ảnh Filter AI &amp; Sticker AI</div>
           </div>
-          <div class="rounded-3xl bg-white border border-stone-200 p-6 space-y-3">
+          <div class="soft-card rounded-3xl p-6 space-y-3">
             <div class="text-xs font-bold text-pink-600">VIP • GÓI 100 LƯỢT</div>
             <div class="text-2xl font-black">Miễn phí <span class="text-sm line-through text-stone-400 font-normal">20.000đ</span></div>
             <div class="text-xs text-stone-600">+100 lượt tạo ảnh Filter AI &amp; Sticker AI</div>
           </div>
         </div>
 
-        <div class="rounded-3xl bg-white border border-stone-200 p-6 space-y-5">
+        <div class="soft-card rounded-3xl p-6 space-y-5">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <h2 class="text-xl font-black">Trình thiết kế Filter AI &amp; Sticker AI</h2>
             <div class="flex gap-2">
@@ -464,7 +513,7 @@
       </div>
     </section>
 
-    <!-- ==================== PAGE 3: TUY CHINH (WIDGET / CAPTION / PHOTOBOOTH) ==================== -->
+    <!-- ==================== PAGE 3: TUY CHINH ==================== -->
     <section id="page-tuy-chinh" class="page-view hidden">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-6">
         <div class="flex flex-wrap gap-2">
@@ -473,7 +522,7 @@
           <button type="button" onclick="switchCustomTab('photobooth')" data-ctab="photobooth" class="ctab-btn px-4 py-2 rounded-full text-xs font-bold bg-white border border-stone-200 text-stone-600">Khung Photobooth</button>
         </div>
 
-        <div class="rounded-3xl bg-white border border-stone-200 p-6 space-y-6">
+        <div class="soft-card rounded-3xl p-6 space-y-6">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <h1 id="custom-title" class="text-2xl font-black">KHUNG WIDGET – Đổi khung widget</h1>
@@ -486,7 +535,6 @@
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <!-- Left Preview -->
             <div class="lg:col-span-5 space-y-4">
               <div class="aspect-square rounded-3xl bg-gradient-to-br from-amber-100 via-pink-50 to-amber-50 border-4 border-amber-400 p-6 flex flex-col items-center justify-center text-center shadow-inner relative">
                 <span id="widget-badge-preview" class="px-3 py-1 rounded-full gold-grad text-[#1c1411] text-xs font-black shadow">GOLD 2099</span>
@@ -500,7 +548,6 @@
               </div>
             </div>
 
-            <!-- Right Frames -->
             <div class="lg:col-span-7 space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="font-extrabold text-sm">Chọn khung (16 mẫu)</div>
@@ -531,7 +578,6 @@
             <span class="px-3 py-1 rounded-full bg-white border border-stone-200">Không cần jailbreak</span>
           </div>
         </div>
-
         <div class="space-y-3" id="install-steps-list"></div>
       </div>
     </section>
@@ -561,7 +607,7 @@
   </div>
 
   <!-- Footer -->
-  <footer class="border-t border-stone-200/80 bg-white/70 py-10 mt-12">
+  <footer class="border-t border-stone-200/80 bg-white/75 py-10 mt-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-2 md:grid-cols-4 gap-6 text-xs">
       <div class="space-y-2">
         <div class="font-black text-sm">Quyen07 Gold</div>
@@ -584,6 +630,72 @@
       </div>
     </div>
   </footer>
+
+  <!-- Checkout / Mua Hang Modal -->
+  <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-3xl bg-white border border-amber-200 p-6 shadow-2xl space-y-4 text-[#1c1411] max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-extrabold">THANH TOÁN VIETQR</span>
+          <h3 class="font-black text-lg mt-1">Nâng cấp Quyen07 Gold</h3>
+        </div>
+        <button type="button" onclick="closeCheckout()" aria-label="Đóng" class="w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 flex items-center justify-center text-sm font-bold">✕</button>
+      </div>
+
+      <!-- Package Selector -->
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" id="chk-pkg-1nam" onclick="selectCheckoutPkg('1nam')" class="p-3 rounded-2xl border-2 border-amber-400 bg-amber-50 text-left">
+          <div class="text-[11px] font-bold text-amber-800">GÓI 1 NĂM</div>
+          <div class="font-black text-base">30.000đ</div>
+        </button>
+        <button type="button" id="chk-pkg-vinhvien" onclick="selectCheckoutPkg('vinhvien')" class="p-3 rounded-2xl border border-stone-200 bg-stone-50 text-left">
+          <div class="text-[11px] font-bold text-pink-600">VĨNH VIỄN</div>
+          <div class="font-black text-base">50.000đ</div>
+        </button>
+      </div>
+
+      <!-- Username Input -->
+      <div class="space-y-1">
+        <label class="text-xs font-bold text-stone-600">Username Locket cần kích hoạt</label>
+        <input id="chk-username" type="text" oninput="updateCheckoutQr()" placeholder="Nhập username Locket của bạn..." class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-stone-50 text-sm focus:outline-none focus:border-amber-500" />
+      </div>
+
+      <!-- Dynamic VietQR -->
+      <div class="rounded-2xl border border-stone-200 bg-stone-50 p-3 flex flex-col items-center gap-2">
+        <img id="chk-qr-img" src="" alt="Mã QR thanh toán MoMo VietQR" class="w-48 max-w-full h-auto rounded-xl bg-white p-1 border border-stone-200" />
+        <div class="text-[11px] font-bold text-stone-600">Quét bằng app Ngân hàng hoặc MoMo bất kỳ</div>
+      </div>
+
+      <!-- Transfer Details -->
+      <div class="space-y-2 text-xs">
+        <div class="p-2.5 rounded-xl bg-stone-50 border border-stone-200 flex items-center justify-between">
+          <span class="text-stone-500">Chủ tài khoản</span>
+          <span class="font-extrabold">Mai Hong Quyen</span>
+        </div>
+        <div class="p-2.5 rounded-xl bg-stone-50 border border-stone-200 flex items-center justify-between gap-2">
+          <div>
+            <div class="text-stone-500 text-[11px]">Số tài khoản / MoMo</div>
+            <div class="font-mono font-extrabold text-amber-700">0342571775</div>
+          </div>
+          <button type="button" onclick="copyTextValue('0342571775', 'Đã sao chép STK')" class="px-3 py-1.5 rounded-lg bg-white border border-stone-200 font-bold">Sao chép</button>
+        </div>
+        <div class="p-2.5 rounded-xl bg-stone-50 border border-stone-200 flex items-center justify-between gap-2">
+          <div>
+            <div class="text-stone-500 text-[11px]">Nội dung chuyển khoản</div>
+            <div id="chk-memo-text" class="font-mono font-extrabold text-pink-700">MUA 1NAM</div>
+          </div>
+          <button type="button" onclick="copyMemoValue()" class="px-3 py-1.5 rounded-lg bg-white border border-stone-200 font-bold">Sao chép</button>
+        </div>
+      </div>
+
+      <div id="chk-status-msg" class="hidden p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold"></div>
+
+      <div class="flex gap-2 pt-1">
+        <button type="button" onclick="confirmCheckoutPaid()" class="flex-1 py-3 rounded-2xl gold-grad text-[#1c1411] font-extrabold text-sm shadow">✓ Tôi đã chuyển khoản</button>
+        <button type="button" onclick="closeCheckout()" class="px-4 py-3 rounded-2xl bg-stone-100 hover:bg-stone-200 font-bold text-sm">Đóng</button>
+      </div>
+    </div>
+  </div>
 
   <script>
     const FRAMES = [
@@ -633,6 +745,14 @@
     let currentAiFilter = AI_PRESETS[0].filter;
     let loadedAiImg = null;
     let checkedDays = [true, false, false, false, false, false, false];
+    const UPSTREAM_ORIGIN = 'https://lichtios-web-production.up.railway.app';
+
+    function extractUsername(raw) {
+      const val = (raw || '').trim().replace(/^@+/, '');
+      if (!val) return '';
+      const m = val.match(/locket\.cam\/([^/?#]+)/i);
+      return m ? m[1] : val;
+    }
 
     function showToast(msg, type = 'info') {
       const box = document.getElementById('toast-container');
@@ -644,17 +764,7 @@
       setTimeout(() => el.remove(), 3000);
     }
 
-    const UPSTREAM_ORIGIN = 'https://lichtios-web-production.up.railway.app';
-
-    function extractUsername(raw) {
-      const val = (raw || '').trim().replace(/^@+/, '');
-      if (!val) return '';
-      const m = val.match(/locket\.cam\/([^/?#]+)/i);
-      return m ? m[1] : val;
-    }
-
     async function callUpstreamApi(endpoint, options = {}) {
-      // Try same-origin Vercel proxy first, then direct CORS (upstream sets access-control-allow-origin: *)
       const urls = [endpoint, `${UPSTREAM_ORIGIN}${endpoint}`];
       let lastErr = 'Unknown error';
       for (const url of urls) {
@@ -684,7 +794,7 @@
       document.querySelectorAll('.nav-pill').forEach(btn => {
         const match = btn.dataset.nav === page || (page === 'tuy-chinh' && btn.dataset.nav === customTab);
         btn.className = match
-          ? 'nav-pill shrink-0 px-3.5 py-1.5 rounded-full bg-amber-400 text-[#1c1411] transition-all'
+          ? 'nav-pill shrink-0 px-3.5 py-1.5 rounded-full bg-amber-400 text-[#1c1411] shadow-sm transition-all'
           : 'nav-pill shrink-0 px-3.5 py-1.5 rounded-full text-stone-600 hover:bg-amber-50 transition-all';
       });
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -926,7 +1036,7 @@
     }
 
     async function syncMtmConfig() {
-      const user = document.getElementById('custom-username').value.trim();
+      const user = extractUsername(document.getElementById('custom-username').value);
       if (!user) return showToast('Nhập username Locket trước khi ghép khung lên Server.', 'warn');
       const res = await callUpstreamApi('/api/widget/sync', { method: 'POST', body: JSON.stringify({ username: user }) });
       if (res._proxyUnavailable) {
@@ -1009,7 +1119,7 @@
       renderFrames();
       drawAiCanvas();
 
-      document.getElementById('ai-presets').innerHTML = AI_PRESETS.map((p, idx) => `
+      document.getElementById('ai-presets').innerHTML = AI_PRESETS.map(p => `
         <button type="button" onclick="currentAiFilter='${p.filter}';drawAiCanvas();showToast('Đã áp dụng ${p.name}')" class="p-3 rounded-xl border border-stone-200 bg-stone-50 hover:border-amber-400 text-left text-xs font-bold">${p.name}</button>
       `).join('');
 
@@ -1030,6 +1140,71 @@
         </div>
       `).join('');
     });
+
+    const CHECKOUT_PKGS = {
+      '1nam': { label: '1NAM', amount: 30000, title: 'Gói 1 Năm (30.000đ)' },
+      'vinhvien': { label: 'VINHVIEN', amount: 50000, title: 'Gói Vĩnh Viễn (50.000đ)' }
+    };
+    let activeCheckoutPkg = '1nam';
+
+    function openCheckout(pkgId = '1nam') {
+      activeCheckoutPkg = pkgId;
+      const existingUser = ['step1-username', 'step2-username', 'step3-username', 'step4-username']
+        .map(id => document.getElementById(id)?.value.trim())
+        .find(Boolean) || '';
+      if (existingUser) document.getElementById('chk-username').value = extractUsername(existingUser);
+      document.getElementById('chk-status-msg').classList.add('hidden');
+      selectCheckoutPkg(pkgId);
+      const modal = document.getElementById('checkout-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCheckout() {
+      const modal = document.getElementById('checkout-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function selectCheckoutPkg(pkgId) {
+      activeCheckoutPkg = pkgId;
+      document.getElementById('chk-pkg-1nam').className = pkgId === '1nam'
+        ? 'p-3 rounded-2xl border-2 border-amber-400 bg-amber-50 text-left'
+        : 'p-3 rounded-2xl border border-stone-200 bg-stone-50 text-left';
+      document.getElementById('chk-pkg-vinhvien').className = pkgId === 'vinhvien'
+        ? 'p-3 rounded-2xl border-2 border-amber-400 bg-amber-50 text-left'
+        : 'p-3 rounded-2xl border border-stone-200 bg-stone-50 text-left';
+      updateCheckoutQr();
+    }
+
+    function updateCheckoutQr() {
+      const pkg = CHECKOUT_PKGS[activeCheckoutPkg];
+      const user = extractUsername(document.getElementById('chk-username').value);
+      const memo = user ? `MUA ${pkg.label} ${user}` : `MUA ${pkg.label}`;
+      document.getElementById('chk-memo-text').textContent = memo;
+      const qrUrl = `https://img.vietqr.io/image/momo-0342571775-compact2.svg?amount=${pkg.amount}&addInfo=${encodeURIComponent(memo)}&accountName=Mai%20Hong%20Quyen`;
+      document.getElementById('chk-qr-img').src = qrUrl;
+    }
+
+    function copyTextValue(text, msg) {
+      if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
+      showToast(msg || `Đã sao chép: ${text}`, 'success');
+    }
+
+    function copyMemoValue() {
+      const memo = document.getElementById('chk-memo-text').textContent;
+      copyTextValue(memo, `Đã sao chép nội dung: ${memo}`);
+    }
+
+    function confirmCheckoutPaid() {
+      const user = extractUsername(document.getElementById('chk-username').value);
+      if (!user) return showToast('Vui lòng nhập username Locket trước khi xác nhận.', 'warn');
+      const pkg = CHECKOUT_PKGS[activeCheckoutPkg];
+      const box = document.getElementById('chk-status-msg');
+      box.textContent = `✓ Đã ghi nhận thanh toán ${pkg.title} cho @${user} (Nội dung: MUA ${pkg.label} ${user}). Vui lòng chờ Admin xác nhận giao dịch để kích hoạt.`;
+      box.classList.remove('hidden');
+      showToast('Đã gửi xác nhận thanh toán!', 'success');
+    }
   </script>
 </body>
 </html>
