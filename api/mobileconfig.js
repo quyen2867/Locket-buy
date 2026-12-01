@@ -23,10 +23,33 @@ module.exports = async (req, res) => {
     }
 
     let xml = rawText.slice(xmlStart, plistEnd + '</plist>'.length);
-    xml = xml
-      .replace(/LichtIos\s*Thanh\s*Bình/gi, 'Quyen07')
-      .replace(/LichtIos/gi, 'Quyen07')
-      .replace(/Thanh\s*Bình/gi, 'Quyen07');
+
+    // 1. Gỡ bỏ WebClip "Nhóm Zalo Locket" của trang gốc
+    xml = xml.replace(
+      /<dict>\s*<key>PayloadType<\/key>\s*<string>com\.apple\.webClip\.managed<\/string>[\s\S]*?<\/dict>/gi,
+      ''
+    );
+
+    // 2. Thay lời chào ConsentText thành của Quyen07
+    xml = xml.replace(
+      /(<key>ConsentText<\/key>\s*<dict>\s*<key>default<\/key>\s*<string>)([\s\S]*?)(<\/string>)/gi,
+      '$1Chào mừng bạn cài đặt Quyen07 Gold VIP! Nhấn Cài đặt để kích hoạt cấu hình DNS.$3'
+    );
+
+    // 3. Chỉ đổi tên hiển thị/mô tả (không đụng ServerURL hay dữ liệu chứng chỉ)
+    xml = xml.replace(
+      /(<key>(?:PayloadDisplayName|PayloadOrganization|PayloadDescription)<\/key>\s*<string>)([\s\S]*?)(<\/string>)/gi,
+      (_, open, val, close) => {
+        const clean = val
+          .replace(/LICHTIOS\s*Thanh\s*B[iìíịỉĩ]nh/gi, 'Quyen07')
+          .replace(/LichtIos/gi, 'Quyen07')
+          .replace(/Thanh\s*B[iìíịỉĩ]nh/gi, '')
+          .replace(/Quyen07\s+Quyen07/gi, 'Quyen07')
+          .replace(/\s+/g, ' ')
+          .trim();
+        return `${open}${clean}${close}`;
+      }
+    );
 
     res.setHeader('Content-Type', 'application/x-apple-aspen-config; charset=utf-8');
     res.setHeader('Content-Disposition', 'attachment; filename="quyen07_locket_gold.mobileconfig"');
